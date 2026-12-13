@@ -7,6 +7,12 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.7 — awaiting owner approval (branch feature/tracks)
+- New track pieces, shared physics (player, AI prediction and powers all use stepBody): moving platforms (elevator up/down, ferry across a gap; riders are carried), bounce pads (big launch, a shortcut, not required), crumbling bridges (crack ~0.55s after anyone stands on them, gone ~3s, then back), conveyor ground (pushes forward or backward)
+- 2 new maps: jungle falls (أدغال الشلال: waterfalls, palms, water below) and volcano (جبل البركان: lava below, smoking vents, embers); each favours its own pieces; menu shows 5 maps; 2 new songs
+- New pieces also appear sometimes on the first 3 maps (so v1.6 race results are not identical by design)
+- Checks: 200 headless races (5 maps × 10 seeds × 4 characters) all end, all 4 runners finish, deterministic, 0 JS errors; every crumbling bridge triggers; falls stay low (about 0.2 per runner per race)
+
 ## Done in v1.6 (owner approved, live 2026-12-13)
 - Settings (owner request): sound button cycles music+effects → effects only → off (saved); shake button turns screen shake + landing dip on/off (saved), and phone vibration on hits where the browser supports it (Android; iPhone Safari has no web vibration). Keys: M sound, V shake
 - Livelier characters (owner request): poses blend smoothly between run/jump/fall/wall instead of snapping, springy head and tail that react to jumps and landings, airborne tuck at the apex, bigger arm swing and lean with speed, eye blinks
@@ -24,7 +30,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 ## Next (priority order)
 1. [ ] Real iPhone/iPad Safari QA (owner) → fix device issues
 2. [x] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix (v1.5)
-3. [ ] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps
+3. [~] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7, awaiting approval)
 4. [ ] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [ ] AI difficulty selector (easy / normal / hard)
 6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved)

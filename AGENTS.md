@@ -11,7 +11,7 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 - Develop on a branch (`dev` or `feature/*`). Merge to `main` only after the owner approves.
 - No new paid services, accounts, publishing to portals/stores, or public posts without the owner's approval.
 - UI language Arabic, minimal text (no power names, no tutorial text). Western numerals.
-- Before merging: run full-race simulations (`window.RWR.simulate(seed,map,char)`) on all 3 maps, several seeds; all 4 runners must finish, 0 JS errors. Test touch at 932×430 landscape.
+- Before merging: run full-race simulations (`window.RWR.simulate(seed,map,char)`) on all 5 maps (0–4), several seeds; all 4 runners must finish, 0 JS errors. Test touch at 932×430 landscape.
 - Bump `VERSION` in `sw.js` on every release.
 
 ## Locked design decisions (from the owner)
@@ -25,6 +25,7 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 
 ## Architecture (index.html, single file)
 - Seeded level gen `genLevel(seed,map)` → same track for same seed (ready for online rooms).
+- Track pieces live on solids: `mv` moving platform (position from time via `mvAt`, pass the time to `stepBody`), `bp` bounce pad, `cr` crumbling bridge (state changes only in `update`), `cv` conveyor. Keep AI prediction (`sim`) using the same `stepBody`.
 - Fixed-step physics `update(1/120)`; shared `stepBody()` for runners, AI prediction, blades, traps.
 - Runner input comes from player input or `aiInput()`; add a network controller for multiplayer.
 - Art drawn in code: `drawRunner`, `drawHead`, `drawIcon` (replaceable by sprite sheets).
