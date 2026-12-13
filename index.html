@@ -93,7 +93,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rr canvas{width:40px;height:40px}
 .rr .tm{font-variant-numeric:tabular-nums;opacity:.85;direction:ltr}
 #rot{background:#1b1440;z-index:5;flex-direction:column;gap:12px;text-align:center;font-size:20px}
-#rot svg{width:72px;height:72px;fill:var(--acc)}
+#rot svg{width:72px;height:72px;fill:var(--acc)}#rot .rsub{font-size:15px;opacity:.75}#rot #rotok{margin-top:6px;padding:8px 22px;font-size:17px}
 .note{font-size:12px;opacity:.6;margin:0}
 </style>
 <canvas id="g" aria-label="ساحة السباق"></canvas>
@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  </div>
 </div>
 
-<div id="rot" class="ov hide"><svg viewBox="0 0 24 24"><path d="M16.5 2.5 15 4l2 2H9a6 6 0 0 0-6 6h2a4 4 0 0 1 4-4h8l-2 2 1.5 1.5L21 7zM7 13v8h14v-8zm2 2h10v4H9z"/></svg><div>لف الجهاز للوضع الأفقي لتبدأ اللعب</div></div>
+<div id="rot" class="ov hide"><svg viewBox="0 0 24 24"><path d="M16.5 2.5 15 4l2 2H9a6 6 0 0 0-6 6h2a4 4 0 0 1 4-4h8l-2 2 1.5 1.5L21 7zM7 13v8h14v-8zm2 2h10v4H9z"/></svg><div>لف الجهاز للوضع الأفقي لتبدأ اللعب</div><div class="rsub">ما لف؟ طفّ «قفل الاتجاه» من مركز التحكم</div><button class="ghost" id="rotok">العب كذا</button></div>
 
 <script>
 {
@@ -688,13 +688,18 @@ function palm(x,px,py,s,col){x.save();x.translate(px,py);x.scale(s,s);x.strokeSt
 function pine(x,px,py,s,col,snow){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle=col;for(let i=0;i<3;i++){x.beginPath();x.moveTo(-26+i*6,-i*26);x.lineTo(0,-42-i*26);x.lineTo(26-i*6,-i*26);x.fill()}if(snow){x.fillStyle=snow;x.beginPath();x.moveTo(-7,-82);x.lineTo(0,-94);x.lineTo(7,-82);x.fill()}x.fillRect(-4,0,8,10);x.restore()}
 
 // ============ Rendering ============
+let lastWH='',allowP=false;
 function resize(){
  DPR=Math.min(window.devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);SC=cv.height/H;VW=cv.width/SC;
  const ps=getComputedStyle($('#probe'));const k=DPR/SC;SAFE={t:parseFloat(ps.paddingTop)*k,r:parseFloat(ps.paddingRight)*k,b:parseFloat(ps.paddingBottom)*k,l:parseFloat(ps.paddingLeft)*k};
  if(G.lvl)buildLayers();
- const portrait=h>w&&('ontouchstart' in window);$('#rot').classList.toggle('hide',!portrait);
+ lastWH=w+'x'+h;chkRot();
 }
-addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));
+function chkRot(){const mq=window.matchMedia?matchMedia('(orientation: portrait)').matches:innerHeight>innerWidth;const portrait=!allowP&&('ontouchstart' in window)&&mq&&innerHeight>innerWidth;$('#rot').classList.toggle('hide',!portrait)}
+addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,200);setTimeout(resize,700)});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(resize,50));
+$('#rotok').onclick=()=>{allowP=true;chkRot()};
+setInterval(()=>{if(innerWidth+'x'+innerHeight!==lastWH)resize();else chkRot()},500);
 
 function drawSky(){const M=MAPS[G.map];const g=c.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,M.sky[0]);g.addColorStop(.6,M.sky[1]);g.addColorStop(1,M.sky[2]);c.fillStyle=g;c.fillRect(0,0,cv.width,cv.height);
  c.setTransform(SC,0,0,SC,0,0);const sx=VW*.72,sy=M.id==='snow'?110:H*.52;const rg=c.createRadialGradient(sx,sy,10,sx,sy,170);rg.addColorStop(0,M.sun);rg.addColorStop(.25,M.sun+'aa');rg.addColorStop(1,M.sun+'00');c.fillStyle=rg;c.fillRect(sx-180,sy-180,360,360);c.beginPath();c.arc(sx,sy,M.id==='snow'?32:58,0,7);c.fillStyle=M.sun;c.fill()}

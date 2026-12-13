@@ -7,6 +7,11 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.13 (waiting for owner approval)
+- Owner report: game stuck on the "rotate your phone" screen while the phone was turned.
+- The rotate screen now re-checks every half second and on visual-viewport changes, and only shows when both the orientation media query and the window size say portrait.
+- It now explains the iPhone rotation lock and has a "العب كذا" button to play anyway.
+
 ## Done in v1.12 (owner approved, live 2026-12-13)
 - Owner chose faster running: run speed 410 (was 360, +14%); a race takes about 42s (was about 48s).
 - Weapons scaled with the run speed: blade 685 px/s, spear ramps 640 to 1080 px/s, so they still catch runners the same way.
