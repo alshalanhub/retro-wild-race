@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.19 (waiting for owner approval, built on v1.18) — Safari zoom fix, richer look, motion and sound
+## Done in v1.19 (owner approved, live 2026-12-13) — Safari zoom fix, richer look, motion and sound
 - Owner: fast repeated taps made Safari zoom the page and lose the race; wants more polish in movement, art and sound.
 - Safari zoom: block double-tap and pinch zoom (touch handlers, gesture events, text-size-adjust, reset if the page ever zooms). Menu buttons still work.
 - Art: soft contact shadows under every runner, sun glow and screen vignette, a dark foreground layer that slides faster than the track (grass, rocks, antennas), city floating lights, desert sand wind.
@@ -15,7 +15,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - Sound: soft room reverb, warm chord pad and a lead tune every second loop, extra drive and brighter music near the finish, footsteps sound different per map, richer countdown, go and win sounds.
 - Physics untouched: 72 sims per difficulty give exactly the same results as v1.18; chase 40 sims 0 stuck.
 
-## v1.18 (waiting for owner approval) — Clearer art, pits, lasting weapons
+## Done in v1.18 (owner approved, live 2026-12-13) — Clearer art, pits, lasting weapons
 - Owner asked: clearer, less saturated colours, sharper picture ("8K"), check the camera, a top board that shows numbers and places so you can target the runner ahead, ground weapons that hit everyone and stay a while, more distinct cats, and no falling glitch at pits.
 - Pits: every gap between ground blocks now has a pit floor (`pf` solid) about 150px below. Falling in no longer respawns you; you jump/climb out (wall cling works). Average time to get out 1.2s, worst seen 2.6s.
 - Blade: keeps going through runners and hits each once; when it stops it stays planted on the ground for 4s and hits anyone who touches it (not its owner). Trap: hits each runner once, snaps, stays 9s, then fades.
