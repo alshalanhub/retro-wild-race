@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.8 — awaiting owner approval (branch feature/progress)
+## Done in v1.8 (owner approved, live 2026-12-13)
 - Coins after every race (saved on the device): place 50 / 30 / 20 / 10 (5 if not finished), +2 per power box, +5 per rival you hit, +20 for beating your best time on that map. Shown on the results screen with your total
 - Best time per map saved locally; shown on each map card in the menu and on the results screen when beaten (trophy)
 - Hat shop from the menu button (hat + coin total): cap 60, headband 90, shades 140, party hat 200, horns 280, crown 400. Tap to buy, tap an owned one to wear or take off. Worn by your runner in the race, the menu preview, the progress bar and the results list (original drawings)
@@ -40,7 +40,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 1. [ ] Real iPhone/iPad Safari QA (owner) → fix device issues
 2. [x] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix (v1.5)
 3. [x] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7)
-4. [~] Progression: coins from races, unlockable skins/accessories, best times saved locally
+4. [x] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [ ] AI difficulty selector (easy / normal / hard)
 6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved)
 7. [ ] Portal readiness: CrazyGames SDK (ads via SDK only), cover art, trailer, metadata — submit only with owner approval
