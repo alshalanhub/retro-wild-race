@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<script data-goatcounter="https://alsh3laan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -263,7 +264,7 @@ function startRace(seed){
  seed=seed??((Date.now()%1e9)|0);
  G.lvl=genLevel(seed+G.map*7919,G.map);G.R=rng(seed+99);
  const others=[0,1,2,3].filter(i=>i!==G.sel);
- const order=[G.sel,...others];G.slots=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(G.R()*(i+1));[G.slots[i],G.slots[j]]=[G.slots[j],G.slots[i]]}
+ track('race-start');const order=[G.sel,...others];G.slots=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(G.R()*(i+1));[G.slots[i],G.slots[j]]=[G.slots[j],G.slots[i]]}
  G.runners=order.map((ci,i)=>mkRunner(i,ci,i===0,seed,i===0?1:[0,1,2][i-1]));
  G.player=G.runners[0];
  G.traps=[];G.blades=[];G.fx=[];G.parts=[];G.order=[];G.t=0;G.count=3.6;G.endT=0;G.slow=0;G.flash=0;G.toast=null;G.mode='count';G.paused=false;
@@ -273,6 +274,7 @@ function startRace(seed){
  ['#menu','#res','#pause'].forEach(s=>$(s).classList.add('hide'));$('#hud').classList.remove('hide');
  if(A.x){MUS.start(G.map)}
 }
+function track(n){try{if(!G.auto&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 function progress(r){return r.finished?1e6-r.place:r.x}
 function ranking(){return[...G.runners].sort((a,b)=>progress(b)-progress(a))}
 function rankOf(r){return ranking().indexOf(r)}
@@ -375,7 +377,7 @@ function endRace(){
  $('#rt').textContent=(rk.indexOf(G.player)+1)+'/4';
  $('#rl').innerHTML=rk.map((r,i)=>'<div class="rr'+(r.isPlayer?' me':'')+'"><span class="p">'+(i+1)+'</span><canvas width="80" height="80" data-ci="'+r.ci+'"></canvas><span></span><span class="tm">'+(r.finished?r.time.toFixed(2)+'s':'—')+'</span></div>').join('');
  $('#rl').querySelectorAll('canvas').forEach(k=>{const x=k.getContext('2d');x.translate(40,46);x.scale(1.5,1.5);drawHead(x,CH[+k.dataset.ci],{t:0})});
- G.result={place:rk.indexOf(G.player)+1,times:rk.map(r=>({id:r.C.id,fin:r.finished,t:r.time}))};
+ track('race-finish');G.result={place:rk.indexOf(G.player)+1,times:rk.map(r=>({id:r.C.id,fin:r.finished,t:r.time}))};
  setTimeout(()=>{if(G.mode==='done'){$('#res').classList.remove('hide');$('#hud').classList.add('hide')}},300);
  MUS.stop();
 }
