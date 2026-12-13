@@ -1021,9 +1021,8 @@ function tips(dt){const p=G.player,live=p&&(G.mode==='race'||G.mode==='count')&&
  tipSet('tj',tut&&(G.mode==='count'||G.t<4)&&p.stats.jumps<2);
  if(tut&&p.power&&!G.tipP)G.tipP=G.t;tipSet('tp',tut&&!!p.power&&G.tipP&&G.t-G.tipP<5);
  if(p.ab>=1&&!G.abRd){G.abRd=G.t}if(p.ab<1)G.abRd=0;
- const ak=ABS[p.C.id].n,showA=p.ab>=1&&G.abRd&&G.t-G.abRd<(tut?6:2.5)&&p.stun<=0;
- tipSet('ta',showA,tut?ak+' جاهزة! اضغط على وجه قطتك':ak+' جاهزة!','ready');
- if(tut&&!showA&&G.mode==='race'&&G.t>4&&G.t<9&&p.ab<1)tipSet('ta',true,'هذي قوتك الخاصة: '+ak+'، تشحن وتلمع لما تجهز','ready')}
+ const ak=ABS[p.C.id].n,showA=p.ab>=1&&G.abRd&&G.t-G.abRd<(tut?6:2.5)&&p.stun<=0,expl=tut&&!showA&&G.mode==='race'&&G.t>4&&G.t<9&&p.ab<1;
+ if(showA)tipSet('ta',true,tut?ak+' جاهزة! اضغط على وجه قطتك':ak+' جاهزة!','ready');else if(expl)tipSet('ta',true,'هذي قوتك الخاصة: '+ak+'، تشحن وتلمع لما تجهز','ready'),$('#ta').classList.remove('ready');else tipSet('ta',false)}
 function drawAbBtn(){const p=G.player;if(!p)return;const v=Math.round(p.ab*40)/40;if(v===abDrawn)return;abDrawn=v;const k=$('#bai'),x=k.getContext('2d'),A2=ABS[p.C.id];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);
  x.lineWidth=9;x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(60,60,50,0,7);x.stroke();x.strokeStyle=A2.c;x.lineCap='round';x.beginPath();x.arc(60,60,50,-Math.PI/2,-Math.PI/2+Math.PI*2*v);x.stroke();
  x.save();x.translate(60,70);x.scale(1.25,1.25);if(v<1)x.globalAlpha=.45;drawHead(x,p.C,{t:0,hat:PROG.hat});x.restore();$('#ba').classList.toggle('full',v>=1)}
