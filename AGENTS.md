@@ -46,3 +46,7 @@ See ROADMAP.md for what to build next.
 - `racAhead(r)` finds the nearest runner ahead (40–700px). Raccoon ability throws traps in front of it when nobody is behind; such traps carry `safe=1` so they never hit their owner (see `hazardHit`).
 - `moments(p)` runs from `render` only (never in simulations): near-miss on blades/traps (`o.nc`/`o.nm` flags, `G.nmAt` 3s cooldown, `G.nm` short time-scale in `frame`) and photo finish (`G.pf`, uses `G.slow`).
 - Balance check: /home/claude/rwr-test/balance.mjs style script, 720 races, per-cat win %.
+
+## v1.22 notes
+- `tips()` (called from the HUD draw, never in simulations) drives DOM bubbles #tj/#tp/#ta. `store 'tut'` counts tutorial races (first 3). Comments inside one-line code must use /* */, not //, or the rest of the line is lost.
+- `hit()`: inv = stun + 1.6s.
