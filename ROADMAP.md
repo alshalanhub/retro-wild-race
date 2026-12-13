@@ -7,6 +7,12 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.10 on feature/art (waiting for owner approval)
+- Code-drawn characters upgraded: soft shading and highlights on heads, bodies, tails, gloves and shoes; limb highlights; head 13% bigger, eyes 12% bigger, thicker limbs.
+- Faces react: pupils look up/down in the air, open mouth when jumping, happy closed eyes and big smile on win, wavy mouth when stunned, cheek blush, whiskers.
+- Ears/crest swing with the tail spring and running bounce. Physics untouched (sims identical to v1.9).
+- Nano Banana prompts written for the owner to compare (sprite sheet per character, 6 poses).
+
 ## Done in v1.9 (owner approved, live 2026-12-13)
 - Difficulty picker in the menu (سهل / عادي / صعب), saved on the device. Same physics and rules for everyone, no rubber-banding; only the rivals' skill changes
 - Easy: two beginner rivals + one easy rival. Beginners react later, sometimes freeze for a moment before a gap, and often hold attack powers instead of using them

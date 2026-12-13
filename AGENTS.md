@@ -30,6 +30,6 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 - Track pieces live on solids: `mv` moving platform (position from time via `mvAt`, pass the time to `stepBody`), `bp` bounce pad, `cr` crumbling bridge (state changes only in `update`), `cv` conveyor. Keep AI prediction (`sim`) using the same `stepBody`.
 - Fixed-step physics `update(1/120)`; shared `stepBody()` for runners, AI prediction, blades, traps.
 - Runner input comes from player input or `aiInput()`; add a network controller for multiplayer.
-- Art drawn in code: `drawRunner`, `drawHead`, `drawIcon` (replaceable by sprite sheets).
+- Art drawn in code: `drawRunner`, `drawHead`, `drawIcon` (replaceable by sprite sheets). Helpers: `vol()` shaded fill with outline, `earRot()` ear swing, `mouthO()`/`wavy()` mouths. Art changes must never touch physics; check sims stay identical.
 
 See ROADMAP.md for what to build next.
