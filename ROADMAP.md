@@ -11,6 +11,8 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - Code-drawn characters upgraded: soft shading and highlights on heads, bodies, tails, gloves and shoes; limb highlights; head 13% bigger, eyes 12% bigger, thicker limbs.
 - Faces react: pupils look up/down in the air, open mouth when jumping, happy closed eyes and big smile on win, wavy mouth when stunned, cheek blush, whiskers.
 - Ears/crest swing with the tail spring and running bounce. Physics untouched (sims identical to v1.9).
+- Win pose shows the face (back fist pumped up, front fist flexed); dizzy pose arm no longer covers the face.
+- Sprite-sheet support ready but off: fill `ART` in index.html (one row of 6 frames: run A, run B, jump, fall, win, dizzy; hat anchor hx/hy). Characters without a sheet keep the code art.
 - Nano Banana prompts written for the owner to compare (sprite sheet per character, 6 poses).
 
 ## Done in v1.9 (owner approved, live 2026-12-13)

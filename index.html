@@ -506,8 +506,8 @@ function pose(st){
  if(st.air){const ap=clamp(1-Math.abs(st.vy)/700,0,1);P0.l1=[P0.l1[0]+ap*.35,P0.l1[1]-ap*.5];P0.l2=[P0.l2[0]+ap*.25,P0.l2[1]-ap*.4];P0.tilt+=(st.vy>0?.08:-.04);return P0}
  const sp=clamp((st.spd||360)/360,0,1.6);P0.a1=[P0.a1[0]*(.9+.25*sp),P0.a1[1]];P0.a2=[P0.a2[0]*(.9+.25*sp),P0.a2[1]];P0.tilt+=(sp-1)*.25+Math.sin(st.ph*2)*.03;P0.bob*=.8+.3*sp;return P0}
 function pose0(st){
- if(st.stun>0){const w=Math.sin(st.t*28)*.35;return{l1:[-1.2,-.5],l2:[1.0,.5],a1:[2.5+w,2.0],a2:[-2.5-w,-2.1],tilt:-.3,bob:0}}
- if(st.win){const w=Math.sin(st.t*7)*.15;return{l1:[.12,.12],l2:[-.12,-.12],a1:[2.75+w,3.05],a2:[.3,1.2],tilt:0,bob:-Math.abs(Math.sin(st.t*7))*3}}
+ if(st.stun>0){const w=Math.sin(st.t*28)*.35;return{l1:[-1.2,-.5],l2:[1.0,.5],a1:[2.0+w,1.4],a2:[-2.5-w,-2.1],tilt:-.3,bob:0}}
+ if(st.win){const w=Math.sin(st.t*7)*.15;return{l1:[.12,.12],l2:[-.12,-.12],a1:[.6-w*.5,2.2-w],a2:[3.6+w,3.9+w],tilt:-.04,bob:-Math.abs(Math.sin(st.t*7))*3}}
  if(st.wall){const w=Math.sin(st.t*14)*.15;return{l1:[1.5+w,.4],l2:[1.1-w,0],a1:[2.6+w,2.9],a2:[2.2-w,2.6],tilt:.25,bob:0}}
  if(st.air)return st.vy<0?{l1:[1.0,.1],l2:[-.7,.1],a1:[-1.1,-.4],a2:[1.5,1.1],tilt:-.05,bob:0}:{l1:[.5,.2],l2:[-.25,.35],a1:[-2.0,-1.6],a2:[2.1,1.7],tilt:.06,bob:0};
  if(st.idle){const b=Math.sin(st.t*3)*.05;return{l1:[.1,.1],l2:[-.1,-.1],a1:[.2+b,.9],a2:[-.2-b,.5],tilt:.02,bob:Math.sin(st.t*3)*1}}
@@ -605,7 +605,18 @@ function drawHead0(x,C,st){
   x.beginPath();x.moveTo(-12,-9);x.lineTo(12,-13);x.lineWidth=3;x.strokeStyle='#3a2a20';x.stroke();
   for(const gx of[-3,6]){x.beginPath();x.arc(gx,-12.5,4.2,0,7);fillO(x,C.acc,2.5)}}
 }
+// Optional sprite sheets (owner-approved art only). Each sheet: one row of n frames, left to right:
+// run A, run B, jump up, fall, win, dizzy. h = drawn height in px; hx,hy = hat anchor as a fraction of the frame.
+// Example: ART.fox={src:'art/fox.png',n:6,h:96,hx:.62,hy:.14}. Characters without a sheet keep the code-drawn art.
+const ART={},SPR={};
+function loadArt(){for(const id in ART){const a=ART[id];try{const im=new Image();im.onload=()=>{SPR[id]=Object.assign({im,fw:im.width/a.n,fh:im.height},a)};im.src=a.src}catch(e){}}}
+function sprFrame(st){return st.stun>0?5:st.win?4:st.air?(st.vy<0?2:3):st.idle?0:(Math.sin(st.ph||0)>0?0:1)}
+function drawSprite(x,S,st){const f=Math.min(sprFrame(st),S.n-1),w=S.fw*S.h/S.fh,y0=-S.h+(st.P?st.P.bob:0);
+ x.drawImage(S.im,f*S.fw,0,S.fw,S.fh,-w/2,y0,w,S.h);
+ if(st.hat&&S.hx!=null){x.save();x.translate(-w/2+S.hx*w,y0+S.hy*S.h);x.scale(S.h/96,S.h/96);drawHat(x,st.hat);x.restore()}
+ if(st.stun>0){for(let i=0;i<3;i++){const a=st.t*6+i*2.1;star(x,(S.hx!=null?-w/2+S.hx*w:4)+Math.cos(a)*16,y0+(S.hy!=null?S.hy*S.h-14:-6)+Math.sin(a)*5,4.5,'#ffe14d')}}}
 function drawRunner(x,C,st){
+ const S=SPR[C.id];if(S){drawSprite(x,S,st);return}
  const P=st.P||pose(st);x.save();x.lineJoin='round';x.lineCap='round';
  x.translate(0,P.bob);
  const hipY=-30;
@@ -629,6 +640,7 @@ function drawRunner(x,C,st){
  if(st.stun>0){for(let i=0;i<3;i++){const a=st.t*6+i*2.1;star(x,Math.cos(a)*16+4,-78+Math.sin(a)*5,4.5,'#ffe14d')}}
  x.restore();
 }
+loadArt();
 function star(x,cx,cy,r,col){x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();fillO(x,col,1.5)}
 function drawIcon(x,p,r){
  x.save();x.lineJoin='round';x.lineCap='round';x.lineWidth=r*.09;x.strokeStyle=OL;
