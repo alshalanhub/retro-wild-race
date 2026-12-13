@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>تجربة تجربة 1.23 الأهداف - سباق البرية</title><meta name="robots" content="noindex">
+<title>تجربة 1.23 الأهداف - سباق البرية</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="A 2D side-scrolling mobile racing game where four cartoon animal racers, a fox, a squirrel, a raccoon and a falcon, auto-run across rooftops, desert dunes and a snowy forest. Players tap to jump over gaps and spikes, grab mystery boxes and fire power-ups like lightning, saw blades, traps, shields and turbo at AI rivals. Arcade multiplayer-style runner in the spirit of classic 2012 mobile race games, with touch and keyboard controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </div>
 
 <div id="a2hs" class="hide"><div class="a2b"><svg viewBox="0 0 24 24" width="38" height="38"><path fill="#fff" d="M12 2l4 4h-3v9h-2V6H8zM5 10h4v2H6v8h12v-8h-3v-2h4v12H5z"/></svg><div><b>العب بملء الشاشة بدون تابز سفاري</b><ol><li>اضغط زر <b>المشاركة</b> (أو <b>⋯</b> ثم مشاركة)</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> وخل «فتح كتطبيق ويب» مفعّل</li><li>افتح اللعبة من أيقونتها</li></ol><button class="go a2ok">تمام</button></div></div></div>
-<div id="pvb" style="position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;background:#ff3b5c;color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px;pointer-events:none">نسخة تجربة تجربة 1.23 الأهداف</div>
+<div id="pvb" style="position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;background:#ff3b5c;color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px;pointer-events:none">نسخة تجربة 1.23 الأهداف</div>
 <div id="hud" class="hide">
  <div class="tb">
   <button class="ib snd-b" id="hm" aria-label="الصوت"><svg viewBox="0 0 24 24"><path class="sndi" d="M3 9v6h4l5 5V4L7 9H3zm11.5-6.6v2.1A7 7 0 0 1 19 11h2a9 9 0 0 0-6.5-8.6zM20 13.5a2 2 0 1 1-2-2V6h3v1.6h-1.5v5.9z"/></svg></button><button class="ib shk-b" id="hs" aria-label="الاهتزاز والحركة"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v12h8V6H8zM2 8h2v8H2zm18 0h2v8h-2z"/><path class="shk-x" d="M3.3 2 22 20.7l-1.4 1.4L1.9 3.4z"/></svg></button>
@@ -441,7 +441,7 @@ function rankOf(r){return ranking().indexOf(r)}
 const TGT_T=1.55;
 function rivals(r){return G.runners.filter(o=>o!==r&&!o.finished&&!o.out)}
 function spearTarget(r){const L=rivals(r);if(!L.length)return null;if(r.tgtSel&&L.includes(r.tgtSel))return r.tgtSel;r.tgtSel=null;const R=ranking().filter(o=>o===r||L.includes(o)),k=R.indexOf(r);return k>0?R[k-1]:R[1]||L[0]}
-/* v1.24: spear aims at the runner just ahead (or 2nd place when you lead); tap a face on the top bar, or press T, to pick another */
+/* v1.24: spear aims at the runner just ahead (or 2nd place when you lead); tap a face in the target row under the place number, or press T, to pick another */
 /* v1.24: who the item in your hand will hit: spear = the target you pick, lightning = everyone ahead, blade = the first one in its path, trap = the one right behind you */
 function aimList(p){if(!p||G.mode!=='race'||p.finished||p.out)return[];if(G.aimT===G.t&&G.aimP===p.power)return G.aimL;G.aimT=G.t;G.aimP=p.power;const L=rivals(p).filter(o=>o.respawn<=0);let A=[];
  if(p.power==='spear'){const o=spearTarget(p);A=o?[o]:[]}
@@ -451,7 +451,7 @@ function aimList(p){if(!p||G.mode!=='race'||p.finished||p.out)return[];if(G.aimT
  return G.aimL=A}
 function setTgt(p,o){if(!o||o===spearTarget(p))return;p.tgtSel=o;p.tgtAt=G.t;snd('tick',p)}
 function cycleTgt(){const p=G.player;if(!p||p.power!=='spear'||G.mode!=='race')return;const R=ranking().filter(o=>rivals(p).includes(o));if(R.length<2)return;setTgt(p,R[(R.indexOf(spearTarget(p))+1)%R.length])}
-function pickTgt(vx,vy){const p=G.player;if(!p||p.power!=='spear'||!G.bar||vy>G.bar.y+48)return false;const L=rivals(p);let best=null,bd=46,alt=null;for(const h of G.bar.h){if(!L.includes(h.r))continue;const d=Math.abs(h.x-vx);if(d<bd){bd=d;best=h}}if(!best)return false;const cur=spearTarget(p);if(best.r===cur){for(const h of G.bar.h)if(L.includes(h.r)&&h.r!==cur&&Math.abs(h.x-best.x)<34)alt=h.r}if(alt)setTgt(p,alt);else setTgt(p,best.r);return true}
+function pickTgt(vx,vy){const p=G.player;if(!p||p.power!=='spear'||!G.pick)return false;let best=null,bd=36;for(const h of G.pick){const d=Math.hypot(h.x-vx,h.y-vy);if(d<bd){bd=d;best=h}}if(!best)return false;setTgt(p,best.r);return true}
 function rollPower(r){const k=rankOf(r);if(G.daily){const tw=G.daily.tw;if(tw==="spear"||tw==="blade")return tw;if(tw==="turbo")return"speed";if(tw==="bolt")return k===0?"shield":G.R()<.75?"bolt":"shield"}const w={speed:2+k*.7,shield:2,trap:2,bolt:k>=1?1.6+k*.8:.5,blade:2.2,spear:1.4+k*.5};let s=0;for(const n in w)s+=w[n];let v=G.R()*s;for(const n in w){v-=w[n];if(v<=0)return n}return'blade'}
 const WV0=310,WV_A=4,WV_MAX=450,LEASH=950;
 function eliminate(r){if(r.out)return;r.out=true;r.outAt=G.t;r.power=null;r.respawn=0;r.boost=0;G.out.push(r);const col=TEAM[r.C.id];burst(r.x+r.w/2,r.y+r.h/2,col,22,'spark');burst(r.x+r.w/2,r.y+r.h/2,'#ffffff',12,'dust');
@@ -1013,8 +1013,8 @@ function drawHUD(t){
  if(G.wave){const [c1,c2]=WAVEC[G.map]||WAVEC[1],fw=clamp((G.wave.x-96)/(L.finish-96),0,1);if(fw>0){c.beginPath();c.roundRect(bx,by-5,Math.max(10,fw*bw),10,5);c.fillStyle=c1;c.fill();c.lineWidth=2;c.strokeStyle=c2;c.stroke()}
   if(p&&!p.out&&!p.finished&&(G.mode==='race')){const d=p.x-G.wave.x,sx=VW/2+(G.wave.x-G.cam.x)*G.cam.z;if(d<950&&sx<0){const kc=clamp(1-d/950,0,1),k=kc*(.55+.25*Math.sin(G.t*(6+kc*10))),gw=110;const g=c.createLinearGradient(0,0,gw,0);g.addColorStop(0,c1);g.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=clamp(k,0,1);c.fillStyle=g;c.fillRect(0,0,gw,H);c.globalAlpha=1}}}
  {const gp=ghostPos();if(gp){const f=clamp((gp.x-96)/(L.finish-96),0,1);c.beginPath();c.arc(bx+f*bw,by,10,0,7);c.fillStyle='rgba(255,255,255,.7)';c.fill();c.lineWidth=3;c.strokeStyle=OL;c.stroke()}}
- const sorted=[...G.runners].sort((a,b)=>a.isPlayer-b.isPlayer),AL=aimList(p),aim=AL.length?AL:null;G.bar={y:by,h:[]};
- for(const r of sorted){const f=clamp((r.x-96)/(L.finish-96),0,1);G.bar.h.push({r,x:bx+f*bw});c.save();if(r.out)c.globalAlpha=.3;c.translate(bx+f*bw,by+(r.isPlayer?0:2));const s=r.isPlayer?.8:aim?(aim.includes(r)?.9:.76):.68;c.scale(s,s);c.beginPath();c.arc(2,0,22,0,7);c.fillStyle=r.isPlayer?'#ffc23d':TEAM[r.C.id];c.fill();c.lineWidth=4;c.strokeStyle=OL;c.stroke();drawHead(c,r.C,{t:0,stun:r.stun,hat:r.isPlayer?PROG.hat:null});
+ const sorted=[...G.runners].sort((a,b)=>a.isPlayer-b.isPlayer),aim=null;
+ for(const r of sorted){const f=clamp((r.x-96)/(L.finish-96),0,1);c.save();if(r.out)c.globalAlpha=.3;c.translate(bx+f*bw,by+(r.isPlayer?0:2));const s=r.isPlayer?.8:aim?(aim.includes(r)?.9:.76):.68;c.scale(s,s);c.beginPath();c.arc(2,0,22,0,7);c.fillStyle=r.isPlayer?'#ffc23d':TEAM[r.C.id];c.fill();c.lineWidth=4;c.strokeStyle=OL;c.stroke();drawHead(c,r.C,{t:0,stun:r.stun,hat:r.isPlayer?PROG.hat:null});
   if(aim){if(aim.includes(r)){c.lineWidth=5;c.strokeStyle='#ff3b5c';c.beginPath();c.arc(2,0,29,0,7);c.stroke();for(let k=0;k<4;k++){c.save();c.translate(2,0);c.rotate(k*Math.PI/2+G.t*1.5);c.beginPath();c.moveTo(0,-36);c.lineTo(0,-24);c.stroke();c.restore()}}}
   else if(!r.out&&p&&r===nextAhead(p)&&G.mode==='race'){c.beginPath();c.arc(2,0,28,0,7);c.lineWidth=4;c.strokeStyle='#ff3b5c';c.stroke()}
   c.restore()}
@@ -1024,6 +1024,10 @@ function drawHUD(t){
   c.font='800 46px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=6;c.strokeStyle=OL;c.strokeText(rk,lx,by+30);c.fillStyle=rk===1?'#ffc23d':'#fff';c.fillText(rk,lx,by+30);
   const w=c.measureText(rk).width;c.font='800 22px "Baloo Bhaijaan 2",sans-serif';c.strokeText('/4',lx+w+2,by+28);c.fillStyle='#fff';c.fillText('/4',lx+w+2,by+28);
   if(G.daily||G.mode==='done'){c.font='700 16px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=4;const ts=G.t.toFixed(1)+'s';c.strokeText(ts,lx,by+52);c.fillText(ts,lx,by+52)}}/* v1.23: timer hidden while racing, except the daily challenge */
+ /* v1.24: target row under the place number: the faces your item will hit get a red sight; with a spear, tap a face to pick it */
+ G.pick=null;if(p&&G.mode==='race'&&!p.finished&&!p.out&&p.power&&p.power!=='speed'&&p.power!=='shield'){const AL=aimList(p),R=ranking().filter(o=>o!==p&&!o.finished&&!o.out).reverse(),x0=Math.max(16,SAFE.l+12)+26,y0=by+76;G.pick=[];
+  R.forEach((r,i)=>{const x=x0+i*62,on=AL.includes(r);G.pick.push({r,x,y:y0});c.save();c.translate(x,y0);if(!on)c.globalAlpha=r.respawn>0?.25:.5;c.beginPath();c.arc(2,0,22,0,7);c.fillStyle=TEAM[r.C.id];c.fill();c.lineWidth=4;c.strokeStyle=OL;c.stroke();c.save();c.scale(.78,.78);drawHead(c,r.C,{t:0,stun:r.stun});c.restore();
+   if(on){const pop=1+Math.max(0,.2-(G.t-(p.tgtAt||0)))*2;c.scale(pop,pop);c.lineWidth=5;c.strokeStyle='#ff3b5c';c.beginPath();c.arc(2,0,28,0,7);c.stroke();for(let k=0;k<4;k++){c.save();c.translate(2,0);c.rotate(k*Math.PI/2);c.beginPath();c.moveTo(0,-36);c.lineTo(0,-23);c.stroke();c.restore()}}c.restore()})}
  drawFeed(by)
  if(G.mode==='count'){const n=Math.ceil(G.count-.6),fr=(G.count-.6)%1;c.textAlign='center';c.direction='rtl';const txt=n>=1?String(n):'';const s=1+(n>=1?fr:Math.max(0,G.count*2))*.5;
   c.save();c.translate(VW/2,H*.42);c.scale(s,s);c.font='800 96px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=10;c.strokeStyle=OL;c.strokeText(txt,0,0);c.fillStyle=n>=1?'#fff':'#ffc23d';c.fillText(txt,0,0);c.restore()}
