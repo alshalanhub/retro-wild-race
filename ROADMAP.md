@@ -7,6 +7,13 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.20 (waiting for owner approval) — Livelier cats: motion and faces
+- Owner asked for more development of the characters, motion and feel.
+- Faces: eyebrows and moods. Determined (countdown, turbo, dash), angry with gritted teeth after being hit, scared with big eyes and an open mouth when a weapon is coming or when falling far, happy closed-eye smile right after overtaking someone. Eyes look back at an incoming weapon and forward when chasing.
+- Motion: crouch on landing, arms and legs flail on long falls, ready stance in the countdown, ears pulled back at speed, each cat has its own finish celebration (كنزو fist pump, كنزي bouncing, كنزوه swaying with arms up, عنونه arms out).
+- Overtake whoosh sound for the player.
+- Cosmetic only: sims identical to v1.19 on all difficulties; chase 0 stuck.
+
 ## Done in v1.19 (owner approved, live 2026-12-13) — Safari zoom fix, richer look, motion and sound
 - Owner: fast repeated taps made Safari zoom the page and lose the race; wants more polish in movement, art and sound.
 - Safari zoom: block double-tap and pinch zoom (touch handlers, gesture events, text-size-adjust, reset if the page ever zooms). Menu buttons still work.
