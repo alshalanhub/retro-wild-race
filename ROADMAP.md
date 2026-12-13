@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.17 (waiting for owner approval) — Daily challenge
+## Done in v1.17 (owner approved, live 2026-12-13) — Daily challenge
 - Owner picked the daily challenge (التحدي اليومي).
 - Menu: red "تحدي اليوم" button with a flame and your days-in-a-row count; a yellow dot until you finish today's challenge. It opens a panel: today's map, today's rule, your best today, days in a row, tries, and a countdown to the next challenge.
 - Same for everyone on the same date (local date): seed, map (rotates through the 5 maps) and rule (7 rules, rotates) come from the date. Difficulty is fixed to normal; you pick your cat.
