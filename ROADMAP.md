@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.20 (waiting for owner approval) — Livelier cats: motion and faces
+## Done in v1.20 (owner approved, live 2026-12-13) — Livelier cats: motion and faces
 - Owner asked for more development of the characters, motion and feel.
 - Faces: eyebrows and moods. Determined (countdown, turbo, dash), angry with gritted teeth after being hit, scared with big eyes and an open mouth when a weapon is coming or when falling far, happy closed-eye smile right after overtaking someone. Eyes look back at an incoming weapon and forward when chasing.
 - Motion: crouch on landing, arms and legs flail on long falls, ready stance in the countdown, ears pulled back at speed, each cat has its own finish celebration (كنزو fist pump, كنزي bouncing, كنزوه swaying with arms up, عنونه arms out).
