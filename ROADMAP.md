@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.22 (waiting for owner approval) — Less frustration, clearer controls
+## Done in v1.22 (owner approved, live 2026-12-13) — Less frustration, clearer controls
 - Play research (360 runner-races): a cat was stunned 13% of the race, 10% of hits came within 3s of the previous one, and the special ability sat full and unused 19% of the time.
 - Grace after a hit is longer (0.9s → 1.6s after the stun): chain hits within 3s went from 10% to 0%, stunned time 13% → 12%.
 - Guide bubbles in the first 3 races: jump (right side), item (left side), and what the special ability is. Every race: "<ability> جاهزة!" when it fills.
