@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>تجربة 1.21 - سباق البرية</title><meta name="robots" content="noindex">
+<title>تجربة 1.22 - سباق البرية</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="A 2D side-scrolling mobile racing game where four cartoon animal racers, a fox, a squirrel, a raccoon and a falcon, auto-run across rooftops, desert dunes and a snowy forest. Players tap to jump over gaps and spikes, grab mystery boxes and fire power-ups like lightning, saw blades, traps, shields and turbo at AI rivals. Arcade multiplayer-style runner in the spirit of classic 2012 mobile race games, with touch and keyboard controls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -66,6 +66,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #bp.empty{filter:grayscale(.8) brightness(.7)}
 #ba{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + clamp(78px,22vh,112px) + 14px);width:clamp(62px,17vh,84px);height:clamp(62px,17vh,84px);background:rgba(20,12,48,.7);pointer-events:auto;touch-action:none;border-color:rgba(255,255,255,.35)}
 #ba canvas{width:100%;height:100%}
+
+.tip{position:fixed;z-index:5;max-width:min(46vw,260px);padding:8px 13px;border-radius:14px;background:#fff;color:#1d1530;font-weight:900;font-size:clamp(13px,3.6vh,17px);line-height:1.35;border:3px solid #1d1530;box-shadow:0 5px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(8px) scale(.92);transition:opacity .2s,transform .2s;pointer-events:none}
+.tip.show{opacity:1;transform:none;animation:tipb 1s ease-in-out infinite alternate}@keyframes tipb{to{transform:translateY(-4px)}}
+#tj{right:max(18px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + clamp(78px,22vh,112px) + 16px)}
+#tp{left:calc(max(18px,env(safe-area-inset-left)) + clamp(78px,22vh,112px) + 14px);bottom:max(22px,env(safe-area-inset-bottom))}
+#ta{left:calc(max(18px,env(safe-area-inset-left)) + clamp(62px,17vh,84px) + 14px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + clamp(78px,22vh,112px) + 22px)}
+#ta.ready{background:#ffe14d}
+@media (prefers-reduced-motion:reduce){.tip.show{animation:none}}
 #ba.no{animation:abno .35s}@keyframes abno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 #ba.full{border-color:#fff;animation:abp .7s ease-in-out infinite alternate}
 @keyframes abp{from{transform:scale(1);box-shadow:0 0 0 rgba(255,210,61,0)}to{transform:scale(1.08);box-shadow:0 0 22px rgba(255,210,61,.9)}}
@@ -131,7 +139,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </div>
 
 <div id="a2hs" class="hide"><div class="a2b"><svg viewBox="0 0 24 24" width="38" height="38"><path fill="#fff" d="M12 2l4 4h-3v9h-2V6H8zM5 10h4v2H6v8h12v-8h-3v-2h4v12H5z"/></svg><div><b>العب بملء الشاشة بدون تابز سفاري</b><ol><li>اضغط زر <b>المشاركة</b> (أو <b>⋯</b> ثم مشاركة)</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> وخل «فتح كتطبيق ويب» مفعّل</li><li>افتح اللعبة من أيقونتها</li></ol><button class="go a2ok">تمام</button></div></div></div>
-<div id="pvb" style="position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;background:#ff3b5c;color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px;pointer-events:none">نسخة تجربة 1.21</div>
+<div id="pvb" style="position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;background:#ff3b5c;color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px;pointer-events:none">نسخة تجربة 1.22</div>
 <div id="hud" class="hide">
  <div class="tb">
   <button class="ib snd-b" id="hm" aria-label="الصوت"><svg viewBox="0 0 24 24"><path class="sndi" d="M3 9v6h4l5 5V4L7 9H3zm11.5-6.6v2.1A7 7 0 0 1 19 11h2a9 9 0 0 0-6.5-8.6zM20 13.5a2 2 0 1 1-2-2V6h3v1.6h-1.5v5.9z"/></svg></button><button class="ib shk-b" id="hs" aria-label="الاهتزاز"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v12h8V6H8zM2 8h2v8H2zm18 0h2v8h-2z"/><path class="shk-x" d="M3.3 2 22 20.7l-1.4 1.4L1.9 3.4z"/></svg></button>
@@ -140,6 +148,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  <div class="cb" id="bj" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 12h5v8h6v-8h5z"/></svg></div>
  <div class="cb empty" id="bp" aria-hidden="true"><canvas id="bpi" width="96" height="96"></canvas></div>
  <div class="cb" id="ba" role="button" aria-label="القوة الخاصة"><canvas id="bai" width="120" height="120"></canvas></div>
+ <div class="tip tr" id="tj">المس يمين الشاشة عشان تقفز</div>
+ <div class="tip tl" id="tp">المس يسار الشاشة عشان تستخدم اللي معك</div>
+ <div class="tip tl" id="ta"></div>
 </div>
 
 <div id="shop" class="ov hide">
@@ -410,7 +421,7 @@ function startRace(seed){G.feed=[];abDrawn=-1;
  track(G.daily?'daily-start':chase?'chase-start':'race-start');const order=[G.sel,...others];G.slots=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(G.R()*(i+1));[G.slots[i],G.slots[j]]=[G.slots[j],G.slots[i]]}
  G.runners=order.map((ci,i)=>mkRunner(i,ci,i===0,seed,i===0?2:DIFF[G.dif][i-1]));
  G.player=G.runners[0];
- G.traps=[];G.blades=[];G.spears=[];G.fx=[];G.parts=[];G.order=[];G.t=0;G.hitstop=0;G.sl=[];G.slI=0;G.cam.kick=0;G.count=3.6;G.endT=0;G.slow=0;G.nm=0;G.nmAt=-9;G.pf=0;G.flash=0;G.toast=null;G.mode='count';G.paused=false;G.soloFed=0;G.out=[];G.wave=chase?{x:G.lvl.cps[0].x-900,v:0}:null;G.rumT=0;
+ G.traps=[];G.blades=[];G.spears=[];G.fx=[];G.parts=[];G.order=[];G.t=0;G.hitstop=0;G.sl=[];G.slI=0;G.cam.kick=0;G.count=3.6;G.endT=0;G.slow=0;G.nm=0;G.nmAt=-9;G.pf=0;G.tipP=0;G.abRd=0;if(!G.auto){const tn=store.get('tut',0);G.tut=tn<3;if(G.tut)store.set('tut',tn+1)}else G.tut=false;G.flash=0;G.toast=null;G.mode='count';G.paused=false;G.soloFed=0;G.out=[];G.wave=chase?{x:G.lvl.cps[0].x-900,v:0}:null;G.rumT=0;
  G.stats={seed,map:G.map,bolts:0,blades:0,traps:0,speeds:0,shields:0,blocks:0};
  G.cam.x=G.player.x+VW*.17;G.cam.y=G.player.y-H*.25;G.cam.z=ZOOM;G.lastCount=4;
  buildLayers();setPowerIcon(null);
@@ -442,7 +453,7 @@ function hit(o,dur,src,wd){
  if(wd)word(o.x+o.w/2,o.y-40,wd,'#ffe14d');
  o.lastBy=src;o.lastAt=G.t;
  if(o.isPlayer&&src)feed(src.C.name+' ضربك '+(WPN[wd]||''),TEAM[src.C.id],src);
- o.stun=dur;o.inv=dur+.9;o.vy=-430;o.gr=false;o.boost=0;o.stats.hits++;
+ o.stun=dur;o.inv=dur+1.6;/* v1.22: longer grace after a hit, fewer chain hits */o.vy=-430;o.gr=false;o.boost=0;o.stats.hits++;
  burst(o.x+o.w/2,o.y+10,'#ffe14d',10,'star');snd('hit',o);if(o.isPlayer){G.shake=14;buzz(60)}else if(src&&src.isPlayer)G.shake=5;
  o.hf=.14;o.sq=.32;if(src&&(o.isPlayer||src.isPlayer)){G.hitstop=Math.max(G.hitstop,o.isPlayer?.11:.08);snd('impact',o);if(o.isPlayer)G.cam.z+=.06}
  G.events.push({t:G.t,k:'hit',who:o.C.id,by:src?src.C.id:'spike'});return true}
@@ -969,7 +980,7 @@ function drawFeed(by){if(!G.feed||!G.feed.length)return;c.save();c.textBaseline=
   c.lineWidth=6;c.strokeStyle=OL;c.strokeText(f.txt,-22,2);c.fillStyle=f.col;c.fillText(f.txt,-22,2);c.restore()}
  c.restore()}
 function drawHUD(t){
- c.setTransform(SC,0,0,SC,0,0);c.direction='rtl';c.lineJoin='round';c.miterLimit=2;const p=G.player,L=G.lvl;drawAbBtn();
+ c.setTransform(SC,0,0,SC,0,0);c.direction='rtl';c.lineJoin='round';c.miterLimit=2;const p=G.player,L=G.lvl;drawAbBtn();tips();
  if(p&&p.power==='spear'&&G.mode==='race'){const tg=spearTarget(p),slot=Math.floor((G.t-(p.pAt||0))/TGT_T);if(G.tgtSlot!==slot){G.tgtSlot=slot;snd('tick')}
   if(tg&&tg.respawn<=0)edgeMark(tg,'#ff3b5c',G.cam.z)}
  else G.tgtSlot=-1;
@@ -1002,6 +1013,17 @@ function drawHUD(t){
  if(p.finished&&G.mode==='race'){c.textAlign='center';c.direction='rtl';c.font='800 64px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=9;c.strokeStyle=OL;const txt=p.place+'/4';c.strokeText(txt,VW/2,H*.36);c.fillStyle='#ffc23d';c.fillText(txt,VW/2,H*.36)}
 }
 let abDrawn=-1;
+// v1.22: guide bubbles. First 3 races explain the controls; every race says when the special ability is ready
+const TIPS={j:0,p:0,a:0};function tipSet(id,on,txt,cls){const e=$('#'+id);if(txt!==undefined&&e.textContent!==txt)e.textContent=txt;if(cls!==undefined)e.classList.toggle(cls,on);if(TIPS[id[1]]!==on){TIPS[id[1]]=on;e.classList.toggle('show',on)}}
+function tips(dt){const p=G.player,live=p&&(G.mode==='race'||G.mode==='count')&&!G.paused&&!G.auto&&!p.finished;
+ if(!live){tipSet('tj',false);tipSet('tp',false);tipSet('ta',false);return}
+ const tut=G.tut;
+ tipSet('tj',tut&&(G.mode==='count'||G.t<4)&&p.stats.jumps<2);
+ if(tut&&p.power&&!G.tipP)G.tipP=G.t;tipSet('tp',tut&&!!p.power&&G.tipP&&G.t-G.tipP<5);
+ if(p.ab>=1&&!G.abRd){G.abRd=G.t}if(p.ab<1)G.abRd=0;
+ const ak=ABS[p.C.id].n,showA=p.ab>=1&&G.abRd&&G.t-G.abRd<(tut?6:2.5)&&p.stun<=0;
+ tipSet('ta',showA,tut?ak+' جاهزة! اضغط على وجه قطتك':ak+' جاهزة!','ready');
+ if(tut&&!showA&&G.mode==='race'&&G.t>4&&G.t<9&&p.ab<1)tipSet('ta',true,'هذي قوتك الخاصة: '+ak+'، تشحن وتلمع لما تجهز','ready')}
 function drawAbBtn(){const p=G.player;if(!p)return;const v=Math.round(p.ab*40)/40;if(v===abDrawn)return;abDrawn=v;const k=$('#bai'),x=k.getContext('2d'),A2=ABS[p.C.id];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);
  x.lineWidth=9;x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(60,60,50,0,7);x.stroke();x.strokeStyle=A2.c;x.lineCap='round';x.beginPath();x.arc(60,60,50,-Math.PI/2,-Math.PI/2+Math.PI*2*v);x.stroke();
  x.save();x.translate(60,70);x.scale(1.25,1.25);if(v<1)x.globalAlpha=.45;drawHead(x,p.C,{t:0,hat:PROG.hat});x.restore();$('#ba').classList.toggle('full',v>=1)}
