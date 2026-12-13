@@ -7,9 +7,18 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## On dev, awaiting owner approval (v1.5)
+- Speed lines in screen space while boosted; fade in/out, kept to top/bottom bands so the player stays clear
+- Landing weight: squash scales with fall speed and holds briefly, side dust + ring on hard landings, small camera dip for the player
+- Impact frame: white burst behind a runner for ~0.14s when hit (also on shield blocks)
+- Hit-stop: ~0.08–0.11s time freeze when a power hit involves the player (not spikes); slight zoom punch when the player is hit
+- Audio: master compressor, SFX bus with short dark echo, stereo pan for rivals, small pitch variation, music ducks under big hits, new wall-jump/footstep/impact sounds, heavier landing thump
+- Respects prefers-reduced-motion (no speed lines or landing dip, less shake)
+- Physics and AI untouched: 72 headless races (3 maps × 6 seeds × 4 characters) give identical results to v1.4
+
 ## Next (priority order)
 1. [ ] Real iPhone/iPad Safari QA (owner) → fix device issues
-2. [ ] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix
+2. [~] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix — built on `dev` (v1.5), awaiting owner approval
 3. [ ] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps
 4. [ ] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [ ] AI difficulty selector (easy / normal / hard)
