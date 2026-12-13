@@ -1,0 +1,31 @@
+# Handoff — Retro Wild Race (سباق البرية)
+
+Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) may work on this repo; do not redo finished work.
+
+## Live
+- Game: https://alshalanhub.github.io/retro-wild-race/ (GitHub Pages from `main` root). **`main` = live build.**
+- Short share links: `/family`, `/friends` (redirect with `?campaign=launch&ref=...`).
+- Analytics: GoatCounter `alsh3laan` — pageviews + events `race-start`, `race-finish` (see `track()` in index.html).
+
+## Working rules
+- Develop on a branch (`dev` or `feature/*`). Merge to `main` only after the owner approves.
+- No new paid services, accounts, publishing to portals/stores, or public posts without the owner's approval.
+- UI language Arabic, minimal text (no power names, no tutorial text). Western numerals.
+- Before merging: run full-race simulations (`window.RWR.simulate(seed,map,char)`) on all 3 maps, several seeds; all 4 runners must finish, 0 JS errors. Test touch at 932×430 landscape.
+- Bump `VERSION` in `sw.js` on every release.
+
+## Locked design decisions (from the owner)
+- Fun Run 1 (2012) feel, original art/names only — do not copy Dirtybit assets or names.
+- Controls: **right half = jump, left half = power**. Keyboard: Space/↑ jump, X/Enter power.
+- Movement: auto-run, jump, **double jump**, **wall cling + wall-jump climb**. No slide.
+- Power boxes give one power to **every** runner (not first-come). 5 powers: speed, shield, trap, bolt, blade.
+- 4 runners: player + 3 AI using the same physics (no rubber-banding/cheats).
+- Camera close (zoom 1.4), player ~35% from left.
+
+## Architecture (index.html, single file)
+- Seeded level gen `genLevel(seed,map)` → same track for same seed (ready for online rooms).
+- Fixed-step physics `update(1/120)`; shared `stepBody()` for runners, AI prediction, blades, traps.
+- Runner input comes from player input or `aiInput()`; add a network controller for multiplayer.
+- Art drawn in code: `drawRunner`, `drawHead`, `drawIcon` (replaceable by sprite sheets).
+
+See ROADMAP.md for what to build next.
