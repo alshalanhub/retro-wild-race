@@ -15,6 +15,12 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - Balance (normal, AI per character avg place): falcon 2.40, fox 2.28, raccoon 2.70, squirrel 2.57.
 - Ability name on each character card in the menu.
 - 480 sims 0 bad; difficulty order kept (player avg place easy 1.94, normal 2.66, hard 2.88).
+- Owner: wants to know who is ahead (to aim the spear), clearer colours/shapes, no extra words like "انتبه للشوك".
+- Each character has a team colour (fox orange, squirrel teal, raccoon purple, falcon red): coloured ring under rivals' feet, big numbered place pin above each rival (the one right ahead of you pulses bigger), edge arrow with head for the runner right ahead when off screen, bigger coloured heads on the top progress bar.
+- Spear target is now a white crosshair above the target (not red, so it isn't confused with the falcon).
+- Banners now only: who hit you, falls (who knocked whom). Removed spikes, shield, "you hit X" and "power ready" banners.
+- Re-ran 216 sims 0 bad (render path exercised): easy 1.93, normal 2.61, hard 2.92.
+- Preview link: /preview/ on the live site holds the candidate version (no service worker, noindex). Update it with each new candidate before asking to merge.
 
 ## Done in v1.14 (owner approved, live 2026-12-13)
 - Owner: the left race board was too small and not needed; comic hit words not needed; iPhone doesn't vibrate; wants bigger ambition.
