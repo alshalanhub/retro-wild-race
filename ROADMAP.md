@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.10 on feature/art (waiting for owner approval)
+## Done in v1.10 (owner approved, live 2026-12-13)
 - Code-drawn characters upgraded: soft shading and highlights on heads, bodies, tails, gloves and shoes; limb highlights; head 13% bigger, eyes 12% bigger, thicker limbs.
 - Faces react: pupils look up/down in the air, open mouth when jumping, happy closed eyes and big smile on win, wavy mouth when stunned, cheek blush, whiskers.
 - Ears/crest swing with the tail spring and running bounce. Physics untouched (sims identical to v1.9).
@@ -58,6 +58,6 @@ Status legend: [ ] todo · [~] in progress · [x] done
 3. [x] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7)
 4. [x] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [x] AI difficulty selector (easy / normal / hard)
-6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved)
+6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved). v1.10 upgraded the code art and added sprite support; waiting for the owner's Nano Banana images to compare
 7. [ ] Portal readiness: CrazyGames SDK (ads via SDK only), cover art, trailer, metadata — submit only with owner approval
 8. [ ] Online rooms with friends (needs a realtime server → cost decision by owner)
