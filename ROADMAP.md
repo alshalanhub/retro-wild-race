@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.7 — awaiting owner approval (branch feature/tracks)
+## Done in v1.7 (owner approved, live 2026-12-13)
 - New track pieces, shared physics (player, AI prediction and powers all use stepBody): moving platforms (elevator up/down, ferry across a gap; riders are carried), bounce pads (big launch, a shortcut, not required), crumbling bridges (crack ~0.55s after anyone stands on them, gone ~3s, then back), conveyor ground (pushes forward or backward)
 - 2 new maps: jungle falls (أدغال الشلال: waterfalls, palms, water below) and volcano (جبل البركان: lava below, smoking vents, embers); each favours its own pieces; menu shows 5 maps; 2 new songs
 - New pieces also appear sometimes on the first 3 maps (so v1.6 race results are not identical by design)
@@ -32,7 +32,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 ## Next (priority order)
 1. [ ] Real iPhone/iPad Safari QA (owner) → fix device issues
 2. [x] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix (v1.5)
-3. [~] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7, awaiting approval)
+3. [x] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7)
 4. [ ] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [ ] AI difficulty selector (easy / normal / hard)
 6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved)
