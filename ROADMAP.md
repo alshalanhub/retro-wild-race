@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.15 (waiting for owner approval)
+## Done in v1.15 (owner approved, live 2026-12-13)
 - Owner asked for more ambition; first big idea: a special power per character.
 - Meter fills over 15s of racing (+25% per power box). Own round button above the power button (keys Q / S / Down). Button glows when full; banner "قوتك جاهزة".
 - Fox اندفاعة: 0.8s dash at 1.75x speed, can't be hit. Squirrel قفزة صاروخ: rocket jump (1.45x), 2 extra air jumps, short turbo. Raccoon مطر الفخاخ: 3 traps behind. Falcon تحليق: 3.5s glide (slow fall, 1.3x speed), wings drawn.
