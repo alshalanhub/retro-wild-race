@@ -7,6 +7,16 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.16 (waiting for owner approval)
+- Owner picked chase mode (وضع المطاردة).
+- Menu: new toggle سباق / مطاردة (saved), start button text follows it.
+- A wave chases the runners (colour per map: lava on volcano/desert, purple storm in city, avalanche on snow, green on jungle). Speed starts 310 and grows 4/s up to 450; never more than 950 behind the last runner; stops before the finish.
+- Caught = out (banner "X لحقته الموجة!"). Falling with the wave close (checkpoint behind wave+220) = out. Last one standing wins ("آخر واحد صامد!"). Crossing the finish is safe.
+- Rumble sound + small shake when the wave is within 560 of you; red edge glow when it is off screen and close; wave fill on the top progress bar.
+- AI uses its special power to flee when the wave is within 480.
+- Chase coins by place (50/30/20/10 x difficulty); no best-time record in chase. GoatCounter events chase-start / chase-finish.
+- 360 chase sims, 0 stuck: avg runners out per race easy 1.41, normal 1.38, hard 1.18; player (AI-driven) out easy 20%, normal 41%, hard 53%; player avg place 1.91 / 2.59 / 2.98. Race mode unchanged (216 sims 0 bad, same results as 1.15).
+
 ## Done in v1.15 (owner approved, live 2026-12-13)
 - Owner asked for more ambition; first big idea: a special power per character.
 - Meter fills over 15s of racing (+25% per power box). Own round button above the power button (keys Q / S / Down). Button glows when full; banner "قوتك جاهزة".
