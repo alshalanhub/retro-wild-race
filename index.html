@@ -260,6 +260,8 @@ const SFX={
  hit(){A.tone(300,.28,'square',.1,70);A.noise(.15,.12,700);A.tone(75,.25,'sine',.22,35)},
  fall(){A.tone(700,.5,'triangle',.1,120)},
  pop(){A.tone(300,.12,'sine',.12,900)},
+ dodge(){const t=A.x.currentTime;A.tone(660,.1,'triangle',.07,990);A.tone(990,.12,'triangle',.06,1480,t+.07);A.noise(.18,.05,2600,null,null,1.2)},
+ finale(){const t=A.x.currentTime;A.tone(98,.5,'sine',.2,60);A.noise(.4,.08,600,null,null,.8);A.tone(392,.35,'sawtooth',.04,392,t+.02);A.tone(523,.35,'sawtooth',.035,523,t+.02)},
  pass(){A.noise(.28,.09,1800,null,null,1.1);A.tone(520,.14,'triangle',.06,1040);A.tone(780,.12,'sine',.04,1300,A.x.currentTime+.07)},
  count(){A.tone(520,.2,'square',.08);A.tone(1040,.16,'triangle',.05);A.noise(.06,.05,4000,null,null,2)},
  go(){const t=A.x.currentTime;[523,659,784,1047].forEach((f,i)=>{A.tone(f,.42,'square',.06,null,t+i*.012);A.tone(f*2,.3,'triangle',.04,null,t+i*.012)});A.tone(130,.5,'sine',.25,65);A.noise(.5,.1,2500,null,null,.5)},
@@ -383,7 +385,7 @@ function stepBody(b,dt,L,jump,tm){
 }
 const ov=(a,b,m=0)=>a.x+m<b.x+b.w&&a.x+a.w-m>b.x&&a.y+m<b.y+b.h&&a.y+a.h-m>b.y;
 const BLADE_GROUND=4,TRAP_LIFE=9;
-function hazardHit(b,id){for(const s of G.lvl.spikes)if(ov(b,s,6))return'spike';for(const t of G.traps)if(!t.dead&&!(t.hit&&t.hit[id])&&(t.owner.id!==id||t.arm<=0)&&ov(b,t,3))return t;for(const bl of G.blades)if(bl.pl&&bl.owner.id!==id&&!(bl.hit&&bl.hit[id])&&ov(b,bl,4))return'blade:'+G.blades.indexOf(bl);return null}
+function hazardHit(b,id){for(const s of G.lvl.spikes)if(ov(b,s,6))return'spike';for(const t of G.traps)if(!t.dead&&!(t.hit&&t.hit[id])&&(t.owner.id!==id||(t.arm<=0&&!t.safe))&&ov(b,t,3))return t;for(const bl of G.blades)if(bl.pl&&bl.owner.id!==id&&!(bl.hit&&bl.hit[id])&&ov(b,bl,4))return'blade:'+G.blades.indexOf(bl);return null}
 
 // ============ Game state ============
 const G={mode:'menu',paused:false,lvl:null,runners:[],player:null,t:0,count:0,traps:[],blades:[],spears:[],fx:[],parts:[],cam:{x:0,y:0,z:1,shake:0,kick:0},flash:0,hitstop:0,sl:[],slI:0,slow:0,endT:0,order:[],R:Math.random,toast:null,sel:store.get('char',0),map:store.get('map',0),fast:1,auto:false,diff:clamp(store.get('diff',1)|0,0,2),chase:!!store.get('chase',0),out:[],wave:null,shakeOn:store.get('shake',true),stats:null,events:[]};
@@ -407,7 +409,7 @@ function startRace(seed){G.feed=[];abDrawn=-1;
  track(G.daily?'daily-start':chase?'chase-start':'race-start');const order=[G.sel,...others];G.slots=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(G.R()*(i+1));[G.slots[i],G.slots[j]]=[G.slots[j],G.slots[i]]}
  G.runners=order.map((ci,i)=>mkRunner(i,ci,i===0,seed,i===0?2:DIFF[G.dif][i-1]));
  G.player=G.runners[0];
- G.traps=[];G.blades=[];G.spears=[];G.fx=[];G.parts=[];G.order=[];G.t=0;G.hitstop=0;G.sl=[];G.slI=0;G.cam.kick=0;G.count=3.6;G.endT=0;G.slow=0;G.flash=0;G.toast=null;G.mode='count';G.paused=false;G.soloFed=0;G.out=[];G.wave=chase?{x:G.lvl.cps[0].x-900,v:0}:null;G.rumT=0;
+ G.traps=[];G.blades=[];G.spears=[];G.fx=[];G.parts=[];G.order=[];G.t=0;G.hitstop=0;G.sl=[];G.slI=0;G.cam.kick=0;G.count=3.6;G.endT=0;G.slow=0;G.nm=0;G.nmAt=-9;G.pf=0;G.flash=0;G.toast=null;G.mode='count';G.paused=false;G.soloFed=0;G.out=[];G.wave=chase?{x:G.lvl.cps[0].x-900,v:0}:null;G.rumT=0;
  G.stats={seed,map:G.map,bolts:0,blades:0,traps:0,speeds:0,shields:0,blocks:0};
  G.cam.x=G.player.x+VW*.17;G.cam.y=G.player.y-H*.25;G.cam.z=ZOOM;G.lastCount=4;
  buildLayers();setPowerIcon(null);
@@ -464,15 +466,18 @@ function useAbility(r){if(r.ab<1||r.stun>0||r.finished||r.respawn>0)return false
  G.fx.push({k:'abil',r,t:.7});burst(cx,cy,ABS[id].c,16,'star');
  if(id==='fox'){r.dash=.8;r.inv=Math.max(r.inv,.85);r.boost=0;snd('speed',r);if(r.isPlayer&&!RM){G.cam.kick=-6;G.shake=Math.max(G.shake,4)}}
  else if(id==='squirrel'){r.vy=-JV*1.45;r.gr=false;r.on=null;r.coy=0;r.jb=0;r.dj=1;r.xj=2;r.boost=Math.max(r.boost,1.4);r.flip=.38;r.sq=-.45;snd('boing',r);burst(cx,r.y+r.h,'#5ff3e3',2,'ring')}
- else if(id==='raccoon'){for(const dx of[52,150,250])G.traps.push({x:r.x-dx,y:r.y+r.h-22,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});G.stats.traps+=3;snd('trap',r)}
+ else if(id==='raccoon'){const tp=(x,y)=>G.traps.push({x,y,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});const ah=racAhead(r);// v1.21: smart trap rain, behind if anyone is chasing, otherwise thrown in front of the runner ahead
+  if(!ah||G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)){for(const dx of[52,150,250])tp(r.x-dx,r.y+r.h-22)}else{for(const dx of[150,290]){tp(ah.x+ah.w+dx,ah.y+ah.h-60);G.traps[G.traps.length-1].safe=1}burst(ah.x+ah.w+200,ah.y-30,'#c58cff',10,'star')}
+  r.boost=Math.max(r.boost,.6);G.stats.traps+=3;snd('trap',r)}
  else if(id==='falcon'){r.glide=3.5;if(r.vy>-150)r.vy=-150;r.gr=false;r.on=null;snd('shield',r)}
  return true}
+function racAhead(r){let b=null;for(const o of G.runners)if(o!==r&&o.respawn<=0&&!o.finished&&o.x>r.x+40&&o.x<r.x+700&&(!b||o.x<b.x))b=o;return b}
 function aiAbility(r,dt){const a=r.ai;if(r.ab<1||r.stun>0||r.finished)return false;a.abT=(a.abT||0)+dt;if(a.abW===undefined)a.abW=a.atk!==undefined?2+a.R()*6:0;if(a.abT<a.abW)return false;
  const id=r.C.id,late=a.abT>a.abW+8;
  if(G.wave&&r.x-G.wave.x<480){if(id==='fox')return r.gr&&sim({...r,dash:.8},false,1).ok;if(id!=='raccoon')return r.gr}
  if(id==='fox')return r.gr&&sim({...r,dash:.8},false,1).ok;
  if(id==='squirrel'){if(!r.gr&&r.vy>0&&r.dj<=0&&!sim(r,false,0).ok)return true;return late&&r.gr&&sim({...r,vy:-JV*1.45,gr:false,on:null,coy:0,xj:2,boost:1.4},false,0).ok}
- if(id==='raccoon')return G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)||late;
+ if(id==='raccoon')return G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)||!!racAhead(r)||late;
  if(id==='falcon'){if(!r.gr&&r.vy>60&&!sim(r,false,0).ok)return true;return late&&!r.gr&&r.vy>0}
  return false}
 function sim(r,jump,T){
@@ -832,13 +837,19 @@ function drawDecor(d,M){c.save();c.translate(d.x,d.y);c.scale(d.f?-d.s:d.s,d.s);
   else{c.strokeStyle=OL;c.lineWidth=7;c.beginPath();c.moveTo(0,0);c.lineTo(2,-44);c.moveTo(1,-26);c.lineTo(-14,-40);c.moveTo(2,-36);c.lineTo(14,-50);c.stroke();c.strokeStyle='#4a343c';c.lineWidth=3.5;c.stroke()}}
  else{if(d.k===2){c.beginPath();c.moveTo(-24,0);c.quadraticCurveTo(-20,-20,0,-22);c.quadraticCurveTo(20,-20,24,0);c.closePath();fillO(c,'#e9f3ff')}else pine(c,0,0,d.k?0.9:1.25,'#2c5a6e','#ffffff')}
  c.restore()}
+// v1.21: player moments, a near miss ("نجوت!") and a photo finish in slow motion; drawing only, the race itself is unchanged
+function moments(p){if(!p||p.finished||p.out||p.respawn>0)return;const L=G.lvl,pcx=p.x+p.w/2,pcy=p.y+p.h/2;
+ const dodge=(o,txt)=>{o.nm=1;if(G.t-G.nmAt<3||p.stun>0)return;G.nmAt=G.t;G.nm=.22;p.happy=1;feed(txt,'#7dffb0',p);snd('dodge',p);burst(pcx,p.y-10,'#7dffb0',10,'star')};
+ for(const bl of G.blades){if(bl.nm||bl.owner===p||(bl.hit&&bl.hit[p.id]))continue;const bx=bl.x+bl.w/2,dy=Math.abs(bl.y+bl.h/2-pcy);if(Math.abs(bx-pcx)<70&&dy<120)bl.nc=1;if(bl.nc&&bx>pcx+60)dodge(bl,'نجوت!')}
+ for(const tr of G.traps){if(tr.nm||tr.dead||tr.owner===p||(tr.hit&&tr.hit[p.id]))continue;const tx=tr.x+tr.w/2;if(Math.abs(tx-pcx)<30&&tr.y-(p.y+p.h)<140&&tr.y>p.y)tr.nc=1;if(tr.nc&&pcx>tr.x+tr.w+20)dodge(tr,'نطيت فوقه!')}
+ if(!G.pf&&L.finish-p.x>0&&L.finish-p.x<240){for(const o of G.runners)if(o!==p&&!o.finished&&o.respawn<=0&&Math.abs(o.x-p.x)<70){G.pf=1;G.slow=.9;feed('على الخط!','#ffe14d',p);snd('finale',p);break}}}
 function render(rdt){
  c.setTransform(1,0,0,1,0,0);
  if(!G.lvl){c.fillStyle='#1b1440';c.fillRect(0,0,cv.width,cv.height);return}
  const p=G.player,L=G.lvl,M=MAPS[G.map];
  const tx=p.x+VW*(p.boost>0||p.dash>0?.25:.22)/G.cam.z,ty=p.y+p.h/2+14+clamp(p.vy*.05,-30,50);
  const k=1-Math.exp(-rdt*7);G.cam.x=lerp(G.cam.x,tx,p.respawn>0?1-Math.exp(-rdt*3):k);G.cam.y=lerp(G.cam.y,ty,1-Math.exp(-rdt*4));
- const zt=G.slow>0?ZOOM+.2:p.boost>0?ZOOM-.15:ZOOM;G.cam.z=lerp(G.cam.z,zt,1-Math.exp(-rdt*3));G.cam.shake=Math.max(0,G.cam.shake-rdt*40);G.cam.kick*=Math.exp(-rdt*16);if(G.shake){G.cam.shake=Math.max(G.cam.shake,G.shake);G.shake=0}
+ if(rdt>0&&G.mode==='race')moments(p);const zt=G.slow>0?ZOOM+.2:p.boost>0?ZOOM-.15:ZOOM;G.cam.z=lerp(G.cam.z,zt,1-Math.exp(-rdt*3));G.cam.shake=Math.max(0,G.cam.shake-rdt*40);G.cam.kick*=Math.exp(-rdt*16);if(G.shake){G.cam.shake=Math.max(G.cam.shake,G.shake);G.shake=0}
  drawSky();drawLayers();
  worldTf();
  const hw=VW/2/G.cam.z+80,x0=G.cam.x-hw,x1=G.cam.x+hw,yb=G.cam.y+H/2/G.cam.z+60;
@@ -881,7 +892,7 @@ function render(rdt){
   const thr=G.mode==='race'&&!r.finished&&threatTo(r);
   if(rdt>0){// v1.20: landing crouch, overtake joy, anger after a hit, fear of an incoming weapon, eyes on what matters
    if(!r.gr)r._av=r.vy;else if(r._wg===false&&(r._av||0)>380)r.land=.14;r._wg=r.gr;r.land=Math.max(0,(r.land||0)-rdt);
-   if(G.mode==='race'&&!r.finished){const rk=rankOf(r);if(r._rk!==undefined&&rk<r._rk&&r.stun<=0){r.happy=1.1;if(r.isPlayer)snd('pass',r)}r._rk=rk}
+   if(G.mode==='race'&&!r.finished){const rk=rankOf(r);if(r._rk!==undefined&&rk<r._rk&&r.stun<=0){r.happy=1.1;if(r.isPlayer)snd('pass',r)}else if(r._rk!==undefined&&rk>r._rk&&r.stun<=0&&r.happy<=0)r.mad=Math.max(r.mad||0,.7);r._rk=rk}
    r.happy=Math.max(0,(r.happy||0)-rdt);r.mad=r.stun>0?1.4:Math.max(0,(r.mad||0)-rdt);
    const ta=G.mode==='race'&&!r.finished?nextAhead(r):null;spring(r,'lk',thr?-1:ta?.7:0,Math.min(rdt,.033),60,12);
    spring(r,'eb',r.boost>0||r.dash>0||(!r.gr&&r.vy>650)?1:0,Math.min(rdt,.033),80,12)}
@@ -1004,7 +1015,7 @@ function frame(ts){
  if(G.mode==='race'&&!G.paused&&DPRMAX>2&&DPR>2){FT+=dt;FTn++;if(FTn>=120){if(FT/FTn>.021){DPRMAX=2;resize()}FT=0;FTn=0}}
  if(G.mode==='menu'){drawMenu(ts/1000);return}
  if(!G.paused){
-  let ts2=G.slow>0?.35:1;G.slow=Math.max(0,G.slow-dt);if(G.hitstop>0){G.hitstop-=dt;ts2*=.04}
+  let ts2=G.slow>0?.35:1;G.slow=Math.max(0,G.slow-dt);if(G.nm>0){G.nm-=dt;ts2*=.45}if(G.hitstop>0){G.hitstop-=dt;ts2*=.04}
   acc+=dt*ts2*G.fast;let n=0;while(acc>=STEP&&n<80){update(STEP);acc-=STEP;n++}if(n>=80)acc=0;
   updParts(dt*ts2);G.flash=Math.max(0,G.flash-dt);if(G.toast)G.toast.t-=dt;if(G.feed)for(const f of G.feed)f.t-=dt;
  }
