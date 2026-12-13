@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.13 (waiting for owner approval)
+## Done in v1.13 (owner approved, live 2026-12-13)
 - Owner report: game stuck on the "rotate your phone" screen while the phone was turned.
 - The rotate screen now re-checks every half second and on visual-viewport changes, and only shows when both the orientation media query and the window size say portrait.
 - It now explains the iPhone rotation lock and has a "العب كذا" button to play anyway.
