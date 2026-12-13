@@ -7,6 +7,17 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.23 (waiting for owner approval) — Faster, smoother, clearer race
+Started from main v1.22 (22c9552). Preview: /preview-v123/ (baseline for comparison: /preview-v123/base.html; add ?perf=1&bot=1 to measure).
+- No slow motion during the race: hit freeze, near-miss slow and photo-finish slow removed (sound and flash stay). Finish celebration after you cross the line stays.
+- Pace +10% for everyone (G.fast=1.1); coyote time, jump buffer, spear target cycle and blade warning distance scaled so their real-time feel stays the same.
+- Frame cap 0.05s -> 0.1s so slow phones don't lose game time; resolution steps down 3x -> 2x -> 1.5x when frames are slow; item-box glow without blur.
+- HUD: ranking row under the bar removed (bar heads + big place number show the order), timer hidden while racing (kept in daily challenge and results), arrow to the runner ahead removed, other cats' fall messages removed, messages shorter (1.9s), speed lines fewer and at the edges, warning "!" drawn above effects.
+- Camera keeps the last ground line low on screen so the landing spot stays in view; follows down with look-ahead; zooms out only for very high jumps; head and feet never leave the screen. Shake button now also turns off extra camera motion.
+- Ability button: glow only when the ability can really be used (one test, abReady), dim ring while stunned.
+- Sounds: same sound waits 60ms, other cats' footsteps and jumps silent, other cats' sounds give way when 4 played in 0.15s.
+- Measured (20 sim races, before -> after): race 40.4s -> 36.3s, time in slow motion 4.2% -> 0%, freezes per race 6.4 -> 0, loud sounds peak per 0.25s 7.6 -> 5.5, landing ground visible while airborne 71% -> 78%, head visible 98% -> 100%, ability glow wrong 4.2% of frames -> 0.
+
 ## Done in v1.22 (owner approved, live 2026-12-13) — Less frustration, clearer controls
 - Play research (360 runner-races): a cat was stunned 13% of the race, 10% of hits came within 3s of the previous one, and the special ability sat full and unused 19% of the time.
 - Grace after a hit is longer (0.9s → 1.6s after the stun): chain hits within 3s went from 10% to 0%, stunned time 13% → 12%.

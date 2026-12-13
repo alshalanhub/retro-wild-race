@@ -976,11 +976,11 @@ function drawWave(x0,yb,t){const w=G.wave,fx=w.x;if(fx<x0-120)return;const [c1,c
  c.restore();
  if(Math.random()<.6)G.parts.push({x:fx+4,y:G.cam.y+(Math.random()-.5)*H/G.cam.z,vx:160+Math.random()*140,vy:-60-Math.random()*120,l:.5,m:.5,s:3+Math.random()*3,col:c2,k:'spark'})}
 function drawSpeedLines(rdt,p){
- const want=RM||G.mode!=='race'?0:p.boost>0?1:0;G.slI=lerp(G.slI,want,1-Math.exp(-rdt*(want>G.slI?10:4)));
- if(G.slI>.03&&rdt>0){let n=G.slI*rdt*70;while(n>0){if(n>=1||Math.random()<n){const top=Math.random()<.5,y=top?Math.random()*H*.36:H*.64+Math.random()*H*.36;G.sl.push({x:VW+Math.random()*80,y,len:90+Math.random()*190,v:1700+Math.random()*1500,w:1.5+Math.random()*2.5})}n--}}
+ const want=RM||!G.shakeOn||G.mode!=='race'?0:p.boost>0?1:0;/* v1.23: fewer, fainter lines kept to the edges */G.slI=lerp(G.slI,want,1-Math.exp(-rdt*(want>G.slI?10:4)));
+ if(G.slI>.03&&rdt>0){let n=G.slI*rdt*26;while(n>0){if(n>=1||Math.random()<n){const top=Math.random()<.5,y=top?Math.random()*H*.24:H*.8+Math.random()*H*.2;G.sl.push({x:VW+Math.random()*80,y,len:90+Math.random()*190,v:1700+Math.random()*1500,w:1.5+Math.random()*2.5})}n--}}
  if(!G.sl.length)return;c.setTransform(SC,0,0,SC,0,0);c.lineCap='round';
- for(const l of G.sl){l.x-=l.v*rdt;c.strokeStyle='rgba(255,255,255,'+(.55*G.slI).toFixed(3)+')';c.lineWidth=l.w;c.beginPath();c.moveTo(l.x,l.y);c.lineTo(l.x+l.len,l.y);c.stroke()}
- G.sl=G.sl.filter(l=>l.x+l.len>0);if(G.sl.length>80)G.sl.splice(0,G.sl.length-80)}
+ for(const l of G.sl){l.x-=l.v*rdt;c.strokeStyle='rgba(255,255,255,'+(.35*G.slI).toFixed(3)+')';c.lineWidth=l.w;c.beginPath();c.moveTo(l.x,l.y);c.lineTo(l.x+l.len,l.y);c.stroke()}
+ G.sl=G.sl.filter(l=>l.x+l.len>0);if(G.sl.length>30)G.sl.splice(0,G.sl.length-30)}
 function drawFeed(by){if(!G.feed||!G.feed.length)return;c.save();c.textBaseline='middle';c.textAlign='center';c.direction='rtl';
  for(let i=0;i<G.feed.length;i++){const f=G.feed[i];if(f.t<=0)continue;const a=clamp(f.t/.3,0,1),pop=f.t>1.7?1+(f.t-1.7)*1.5:1,y=by+58+i*58;
   c.globalAlpha=a*(i?.8:1);c.font='800 '+(i?26:32)+'px "Baloo Bhaijaan 2",sans-serif';const tw=c.measureText(f.txt).width,w=tw+86,h=i?44:52;
