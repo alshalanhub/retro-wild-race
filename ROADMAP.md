@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.9 — awaiting owner approval (branch feature/difficulty)
+## Done in v1.9 (owner approved, live 2026-12-13)
 - Difficulty picker in the menu (سهل / عادي / صعب), saved on the device. Same physics and rules for everyone, no rubber-banding; only the rivals' skill changes
 - Easy: two beginner rivals + one easy rival. Beginners react later, sometimes freeze for a moment before a gap, and often hold attack powers instead of using them
 - Normal: the same line-up as v1.0–v1.8 (easy, normal, hard). 120 headless races give identical results to v1.8
@@ -49,7 +49,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 2. [x] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix (v1.5)
 3. [x] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps (v1.7)
 4. [x] Progression: coins from races, unlockable skins/accessories, best times saved locally
-5. [~] AI difficulty selector (easy / normal / hard)
+5. [x] AI difficulty selector (easy / normal / hard)
 6. [ ] Replace code-drawn characters with polished sprite sheets (Nano Banana art, owner-approved)
 7. [ ] Portal readiness: CrazyGames SDK (ads via SDK only), cover art, trailer, metadata — submit only with owner approval
 8. [ ] Online rooms with friends (needs a realtime server → cost decision by owner)
