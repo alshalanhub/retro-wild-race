@@ -7,6 +7,11 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## On dev, awaiting owner approval (v1.6)
+- Settings (owner request): sound button cycles music+effects → effects only → off (saved); shake button turns screen shake + landing dip on/off (saved), and phone vibration on hits where the browser supports it (Android; iPhone Safari has no web vibration). Keys: M sound, V shake
+- Livelier characters (owner request): poses blend smoothly between run/jump/fall/wall instead of snapping, springy head and tail that react to jumps and landings, airborne tuck at the apex, bigger arm swing and lean with speed, eye blinks
+- Render/audio only: 72 headless races identical to v1.5
+
 ## Done in v1.5 (owner approved, live 2026-12-13)
 - Speed lines in screen space while boosted; fade in/out, kept to top/bottom bands so the player stays clear
 - Landing weight: squash scales with fall speed and holds briefly, side dust + ring on hard landings, small camera dip for the player

@@ -16,11 +16,12 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 
 ## Locked design decisions (from the owner)
 - Fun Run 1 (2012) feel, original art/names only — do not copy Dirtybit assets or names.
-- Controls: **right half = jump, left half = power**. Keyboard: Space/↑ jump, X/Enter power.
+- Controls: **right half = jump, left half = power**. Keyboard: Space/↑ jump, X/Enter power, M sound mode, V shake.
 - Movement: auto-run, jump, **double jump**, **wall cling + wall-jump climb**. No slide.
 - Power boxes give one power to **every** runner (not first-come). 5 powers: speed, shield, trap, bolt, blade.
 - 4 runners: player + 3 AI using the same physics (no rubber-banding/cheats).
 - Camera close (zoom 1.4), player ~35% from left.
+- Settings saved locally: sound mode (all / effects / off), shake on/off.
 
 ## Architecture (index.html, single file)
 - Seeded level gen `genLevel(seed,map)` → same track for same seed (ready for online rooms).
