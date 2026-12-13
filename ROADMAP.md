@@ -15,6 +15,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - Rumble sound + small shake when the wave is within 560 of you; red edge glow when it is off screen and close; wave fill on the top progress bar.
 - AI uses its special power to flee when the wave is within 480.
 - Chase coins by place (50/30/20/10 x difficulty); no best-time record in chase. GoatCounter events chase-start / chase-finish.
+- Owner renamed the characters to their 4 cats: كنزو (orange Scottish Fold), كنزي (grey and white British Shorthair), كنزوه (grey longer-haired Scottish Fold), عنونه (small honey-blonde Scottish Fold, cross-eyed). All four redrawn as cats (folded or upright ears, muzzle, whiskers, two eyes, cat tails, paws); glide power is now an umbrella (مظلة). Abilities and balance unchanged.
 - 360 chase sims, 0 stuck: avg runners out per race easy 1.41, normal 1.38, hard 1.18; player (AI-driven) out easy 20%, normal 41%, hard 53%; player avg place 1.91 / 2.59 / 2.98. Race mode unchanged (216 sims 0 bad, same results as 1.15).
 
 ## Done in v1.15 (owner approved, live 2026-12-13)
