@@ -7,6 +7,16 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.18 (waiting for owner approval) — Clearer art, pits, lasting weapons
+- Owner asked: clearer, less saturated colours, sharper picture ("8K"), check the camera, a top board that shows numbers and places so you can target the runner ahead, ground weapons that hit everyone and stay a while, more distinct cats, and no falling glitch at pits.
+- Pits: every gap between ground blocks now has a pit floor (`pf` solid) about 150px below. Falling in no longer respawns you; you jump/climb out (wall cling works). Average time to get out 1.2s, worst seen 2.6s.
+- Blade: keeps going through runners and hits each once; when it stops it stays planted on the ground for 4s and hits anyone who touches it (not its owner). Trap: hits each runner once, snaps, stays 9s, then fades.
+- Top bar bigger; a ranking strip under it: 4 cat heads in place order (1st on the right) with place numbers, you in gold, the runner directly ahead with a pulsing red ring (also on the bar).
+- Colours: all map colours desaturated (backgrounds more, hazards less) so runners stand out. Sharpness: renders at the device's full pixel density up to 3x (was capped lower), auto drops to 2x if frames get slow. A browser can't show more pixels than the screen has, so "8K" isn't possible; native screen resolution is the maximum.
+- Camera looks further ahead when boosting and follows jumps/falls a little.
+- Cats more distinct: كنزو bigger with a blue scarf, كنزي round belly, كنزوه fluffy chest ruff, عنونه small with a pink tutu.
+- Tests: 72 sims per difficulty 0 stuck; 60 pit races 0 unfinished; chase 0 bad; 35 daily days 0 bad and deterministic.
+
 ## Done in v1.17 (owner approved, live 2026-12-13) — Daily challenge
 - Owner picked the daily challenge (التحدي اليومي).
 - Menu: red "تحدي اليوم" button with a flame and your days-in-a-row count; a yellow dot until you finish today's challenge. It opens a panel: today's map, today's rule, your best today, days in a row, tries, and a countdown to the next challenge.

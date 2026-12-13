@@ -38,3 +38,4 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 
 See ROADMAP.md for what to build next.
 - Daily challenge (v1.17): `todayDaily()` derives seed/map/rule (`TWS`) from the local date; `G.daily` is set only while a daily race runs (map restored in `toMenu`). Ghost = player x,y at 15 Hz in `G.rec`, saved to `rwr_dghost` on a new daily best. `RWR.simDaily(date,ci)` runs a headless daily race for tests.
+- v1.18: pit floors are solids with `pf:1` added at the end of `genLevel` (AI `sim` treats landing on one as failure). Blades: `b.hit` set, planted `b.pl` for `BLADE_GROUND` s; traps: `t.hit` set, live `TRAP_LIFE` s; `hazardHit` returns `'blade:i'` for planted blades. `DPRMAX` 3, auto drop to 2 on slow frames. Map colours pass through `desat()`. Ranking strip under the top bar uses `nextAhead(p)`.
