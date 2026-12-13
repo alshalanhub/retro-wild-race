@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.21 (waiting for owner approval) — Fairer cats and big moments
+## Done in v1.21 (owner approved, live 2026-12-13) — Fairer cats and big moments
 - Balance research: 720 simulated races (5 maps × 3 difficulties × 12 seeds × 4 picks). Before: win rate كنزو 28.5%, كنزي 22.9%, كنزوه 15.7%, عنونه 32.9%. After: 26.8%, 20.1%, 25.3%, 27.8%.
 - كنزوه's trap rain is smart now: behind him when someone is chasing, otherwise thrown in front of the runner ahead (those never hurt him), plus a short 0.6s speed burst.
 - "نجوت!" when a blade passes you, "نطيت فوقه!" when you jump a trap: short slow motion, happy face, sound (once per 3s).
