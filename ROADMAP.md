@@ -7,6 +7,17 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.17 (waiting for owner approval) — Daily challenge
+- Owner picked the daily challenge (التحدي اليومي).
+- Menu: red "تحدي اليوم" button with a flame and your days-in-a-row count; a yellow dot until you finish today's challenge. It opens a panel: today's map, today's rule, your best today, days in a row, tries, and a countdown to the next challenge.
+- Same for everyone on the same date (local date): seed, map (rotates through the 5 maps) and rule (7 rules, rotates) come from the date. Difficulty is fixed to normal; you pick your cat.
+- Rules: يوم المطاردة (chase), جري صافي (no boxes), قوى مشحونة (special power charges 2x), يوم الرماح (every box = spear), يوم المناشير (every box = blade), يوم الصواعق (bolts, leader gets a shield), يوم التيربو (every box = turbo).
+- Ghost: your best run today replays as a see-through cat (and a white dot on the top bar), so you race yourself.
+- Score: best time today (chase day: best place). First finish of the day pays a bonus 40 + 10 per day in a row (max +110). Days-in-a-row resets if you skip a day.
+- Results: today's record, flame count, bonus line, and "شارك نتيجتك" (phone share sheet, or copy) with date, rule, best and game link. Normal map best times are not touched by daily runs.
+- Stored on the device only (rwr_dly, rwr_dghost). GoatCounter events daily-start / daily-finish.
+- Tests: 280 daily sims (70 days x 4 cats, all 35 map/rule combos), 0 stuck, same date gives the same race; live flow checked (first-finish bonus, record, ghost save/replay, streak +1 next day, map restored after menu). Race mode unchanged (72 sims identical to 1.16).
+
 ## Done in v1.16 (owner approved, live 2026-12-13)
 - Owner picked chase mode (وضع المطاردة).
 - Menu: new toggle سباق / مطاردة (saved), start button text follows it.
