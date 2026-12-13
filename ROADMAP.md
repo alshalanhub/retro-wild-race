@@ -7,6 +7,13 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.14 (waiting for owner approval)
+- Owner: the left race board was too small and not needed; comic hit words not needed; iPhone doesn't vibrate; wants bigger ambition.
+- Removed the race board and the hit words.
+- New event banner (top centre, big, 2.4s, max 2): who hit you and with what, who you hit, who fell, who knocked whom off ("طيّحت X!"), shield blocks. Head of the runner on each banner.
+- iPhone haptics: Safari has no vibrate API; iOS 18+ fallback toggles a hidden switch checkbox (works best inside a tap, so a hit's tick also fires on the next tap within 0.6s; power use ticks too).
+- 360 sims 0 bad; difficulty order kept.
+
 ## Done in v1.13 (owner approved, live 2026-12-13)
 - Owner report: game stuck on the "rotate your phone" screen while the phone was turned.
 - The rotate screen now re-checks every half second and on visual-viewport changes, and only shows when both the orientation media query and the window size say portrait.

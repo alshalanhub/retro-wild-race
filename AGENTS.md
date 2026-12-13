@@ -29,7 +29,7 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 - Seeded level gen `genLevel(seed,map)` → same track for same seed (ready for online rooms).
 - Track pieces live on solids: `mv` moving platform (position from time via `mvAt`, pass the time to `stepBody`), `bp` bounce pad, `cr` crumbling bridge (state changes only in `update`; a body hitting one from below sets `b.bonk`, which `update` turns into a crack), `cv` conveyor. Keep AI prediction (`sim`) using the same `stepBody`.
 - Fixed-step physics `update(1/120)`; shared `stepBody()` for runners, AI prediction, blades, traps.
-- HUD: `drawBoard()` race board (place, head, status) under the place number.
+- HUD: `feed(txt,col,who)` + `drawFeed()` big event banners (hits on/by the player, falls); owner rejected a side board and comic hit words (v1.14). iPhone haptics via hidden switch checkbox `HAP` in `buzz()`.
 - Runner input comes from player input or `aiInput()`; add a network controller for multiplayer.
 - Art drawn in code: `drawRunner`, `drawHead`, `drawIcon` (replaceable by sprite sheets). Helpers: `vol()` shaded fill with outline, `earRot()` ear swing, `mouthO()`/`wavy()` mouths. Run speed RUN=410 (v1.12, owner chose faster). Weapons (v1.12): blade 44px at 685 px/s, spear ramps 640 to 1080 px/s, trap 48x22; scale weapon speeds with RUN; keep weapons readable on screen (owner feedback). Art changes must never touch physics; check sims stay identical. Sprite sheets go in `art/` and are switched on per character in `ART` (owner-approved images only).
 
