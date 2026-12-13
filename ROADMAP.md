@@ -7,6 +7,14 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## Done in v1.21 (owner approved, live 2026-12-13) — Fairer cats and big moments
+- Balance research: 720 simulated races (5 maps × 3 difficulties × 12 seeds × 4 picks). Before: win rate كنزو 28.5%, كنزي 22.9%, كنزوه 15.7%, عنونه 32.9%. After: 26.8%, 20.1%, 25.3%, 27.8%.
+- كنزوه's trap rain is smart now: behind him when someone is chasing, otherwise thrown in front of the runner ahead (those never hurt him), plus a short 0.6s speed burst.
+- "نجوت!" when a blade passes you, "نطيت فوقه!" when you jump a trap: short slow motion, happy face, sound (once per 3s).
+- Photo finish: near the line with a rival within 70px, the game slows and zooms with "على الخط!".
+- Cats get annoyed for a moment when someone overtakes them.
+- Ability button fix (owner report): touch fallback for iPhone, a shake and "القوة تشحن… %" when it is not ready yet, and عنونه's umbrella now hops and glides when used on the ground (before, the landing cancelled it at once).
+
 ## Done in v1.20 (owner approved, live 2026-12-13) — Livelier cats: motion and faces
 - Owner asked for more development of the characters, motion and feel.
 - Faces: eyebrows and moods. Determined (countdown, turbo, dash), angry with gritted teeth after being hit, scared with big eyes and an open mouth when a weapon is coming or when falling far, happy closed-eye smile right after overtaking someone. Eyes look back at an incoming weapon and forward when chasing.

@@ -41,3 +41,8 @@ See ROADMAP.md for what to build next.
 - v1.18: pit floors are solids with `pf:1` added at the end of `genLevel` (AI `sim` treats landing on one as failure). Blades: `b.hit` set, planted `b.pl` for `BLADE_GROUND` s; traps: `t.hit` set, live `TRAP_LIFE` s; `hazardHit` returns `'blade:i'` for planted blades. `DPRMAX` 3, auto drop to 2 on slow frames. Map colours pass through `desat()`. Ranking strip under the top bar uses `nextAhead(p)`.
 - v1.19: Safari zoom guard (IIFE before `#fsb` handler). Cosmetic only, never in `update`: `drawShadows` (contact shadows + footstep dust), `drawFore`, `drawVignette`. Audio: music lowpass `A.mlp` (opened by `MUS.setHype` near the finish), convolver reverb, `A.pad` chords, lead tune on odd `MUS.loop`.
 - v1.20: runner render state in `render` (not `update`): `r.land` crouch timer, `r.happy` after overtaking, `r.mad` after stun, springs `lk` (eye look) and `eb` (ears back). Passed to art as `st.emo` ('det','mad','scared','happy'), `st.land`, `st.ready`, `st.cid` (per-cat win pose in `pose0`).
+
+## v1.21 notes
+- `racAhead(r)` finds the nearest runner ahead (40–700px). Raccoon ability throws traps in front of it when nobody is behind; such traps carry `safe=1` so they never hit their owner (see `hazardHit`).
+- `moments(p)` runs from `render` only (never in simulations): near-miss on blades/traps (`o.nc`/`o.nm` flags, `G.nmAt` 3s cooldown, `G.nm` short time-scale in `frame`) and photo finish (`G.pf`, uses `G.slow`).
+- Balance check: /home/claude/rwr-test/balance.mjs style script, 720 races, per-cat win %.
