@@ -7,6 +7,13 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## Done in v1.22 (owner approved, live 2026-12-13) — Less frustration, clearer controls
+- Play research (360 runner-races): a cat was stunned 13% of the race, 10% of hits came within 3s of the previous one, and the special ability sat full and unused 19% of the time.
+- Grace after a hit is longer (0.9s → 1.6s after the stun): chain hits within 3s went from 10% to 0%, stunned time 13% → 12%.
+- Guide bubbles in the first 3 races: jump (right side), item (left side), and what the special ability is. Every race: "<ability> جاهزة!" when it fills.
+
+- Owner feedback: too much text on screen. Guide bubbles and the "ability ready" label now show in the first race only; "نجوت!" and "نطيت فوقه!" show at most once per race (sound and slow motion stay).
+
 ## Done in v1.21 (owner approved, live 2026-12-13) — Fairer cats and big moments
 - Balance research: 720 simulated races (5 maps × 3 difficulties × 12 seeds × 4 picks). Before: win rate كنزو 28.5%, كنزي 22.9%, كنزوه 15.7%, عنونه 32.9%. After: 26.8%, 20.1%, 25.3%, 27.8%.
 - كنزوه's trap rain is smart now: behind him when someone is chasing, otherwise thrown in front of the runner ahead (those never hurt him), plus a short 0.6s speed burst.
