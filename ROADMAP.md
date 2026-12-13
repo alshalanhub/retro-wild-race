@@ -7,6 +7,15 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.11 on feature/v111 (waiting for owner approval)
+- Owner feedback: weapons too small/hard to see, speeds off, needs more creativity.
+- Blade 44px (was 32), 600 px/s (was 760), glowing ring, ghost trail, ground sparks; red ring after bouncing.
+- Spear drawn bigger with thicker shaft, fire trail and glow; speed ramps 560 to 950 px/s (was 1350), life 4s, hit radius 40.
+- Trap 48x22 (was 38x18) with a blinking light (yellow while arming, red when live).
+- Bolt now falls from a storm cloud. Turbo shows a flame behind the runner.
+- New: comic hit words (تشاك! طاخ! زززت! كلاك! صدّ!), power icon pops over any runner who grabs a box, red "!" over the player when a spear or blade is coming, warning beep when a spear targets the player.
+- 360 sims 0 bad; difficulty order kept (player avg place easy 2.30, normal 2.50, hard 2.73).
+
 ## Done in v1.10 (owner approved, live 2026-12-13)
 - Code-drawn characters upgraded: soft shading and highlights on heads, bodies, tails, gloves and shoes; limb highlights; head 13% bigger, eyes 12% bigger, thicker limbs.
 - Faces react: pupils look up/down in the air, open mouth when jumping, happy closed eyes and big smile on win, wavy mouth when stunned, cheek blush, whiskers.
