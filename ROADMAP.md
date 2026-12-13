@@ -13,6 +13,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - "نجوت!" when a blade passes you, "نطيت فوقه!" when you jump a trap: short slow motion, happy face, sound (once per 3s).
 - Photo finish: near the line with a rival within 70px, the game slows and zooms with "على الخط!".
 - Cats get annoyed for a moment when someone overtakes them.
+- Ability button fix (owner report): touch fallback for iPhone, a shake and "القوة تشحن… %" when it is not ready yet, and عنونه's umbrella now hops and glides when used on the ground (before, the landing cancelled it at once).
 
 ## Done in v1.20 (owner approved, live 2026-12-13) — Livelier cats: motion and faces
 - Owner asked for more development of the characters, motion and feel.
