@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.16 (waiting for owner approval)
+## Done in v1.16 (owner approved, live 2026-12-13)
 - Owner picked chase mode (وضع المطاردة).
 - Menu: new toggle سباق / مطاردة (saved), start button text follows it.
 - A wave chases the runners (colour per map: lava on volcano/desert, purple storm in city, avalanche on snow, green on jungle). Speed starts 310 and grows 4/s up to 450; never more than 950 behind the last runner; stops before the finish.
