@@ -21,6 +21,7 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 - Power boxes give one power to **every** runner (not first-come). 6 powers: speed, shield, trap, bolt (hits everyone ahead), blade (bounces once off a wall, then can hit anyone, the thrower too), spear (a red arrow cycles over the rivals every 1.4s; the spear homes on the rival under the arrow when fired, like the targeting idea from the 2012 original).
 - 4 runners: player + 3 AI using the same physics (no rubber-banding/cheats).
 - Camera close (zoom 1.62, owner asked for bigger), player ~35% from left.
+- Progress saved locally (rwr_coins, rwr_own, rwr_hat, rwr_best): coins per race, hats bought with coins, best time per map. In-game coins only, no real-money purchases without owner approval.
 - Settings saved locally: sound mode (all / effects / off), shake on/off.
 
 ## Architecture (index.html, single file)
