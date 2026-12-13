@@ -2,12 +2,12 @@
 
 Status legend: [ ] todo · [~] in progress · [x] done
 
-## Done (v1.0–v1.4)
+## Done (v1.0–v1.5)
 - [x] Playable race vs 3 AI, 3 maps, 5 powers, countdown, results, replay, pause, mute
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## On dev, awaiting owner approval (v1.5)
+## Done in v1.5 (owner approved, live 2026-12-13)
 - Speed lines in screen space while boosted; fade in/out, kept to top/bottom bands so the player stays clear
 - Landing weight: squash scales with fall speed and holds briefly, side dust + ring on hard landings, small camera dip for the player
 - Impact frame: white burst behind a runner for ~0.14s when hit (also on shield blocks)
@@ -18,7 +18,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 
 ## Next (priority order)
 1. [ ] Real iPhone/iPad Safari QA (owner) → fix device issues
-2. [~] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix — built on `dev` (v1.5), awaiting owner approval
+2. [x] Feel & juice: screen-space speed lines, better landing/impact frames, hit-stop on power hits, richer audio mix (v1.5)
 3. [ ] More track pieces: moving platforms, bounce pads, crumbling floors, conveyor; 2 more maps
 4. [ ] Progression: coins from races, unlockable skins/accessories, best times saved locally
 5. [ ] AI difficulty selector (easy / normal / hard)
