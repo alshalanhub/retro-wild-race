@@ -6,6 +6,7 @@ Read this before changing anything. Several AI agents (Claude, ChatGPT, Codex) m
 - Game: https://alshalanhub.github.io/retro-wild-race/ (GitHub Pages from `main` root). **`main` = live build.**
 - Short share links: `/family`, `/friends` (redirect with `?campaign=launch&ref=...`).
 - Analytics: GoatCounter `alsh3laan` — pageviews + events `race-start`, `race-finish` (see `track()` in index.html).
+- Test link (owner approved 2026-12-13): https://alshalanhub.github.io/retro-wild-race/preview/ = the candidate version waiting for approval. Build it with `git show feature/vX:index.html > /tmp/i.html && python3 tools/make_preview.py /tmp/i.html X` (removes service worker + manifest, adds noindex and a "نسخة تجربة" pill), commit `preview/` to `main`, and send the owner this link with every update. Progress/coins are shared with the live game (same origin, same localStorage).
 
 ## Working rules
 - Develop on a branch (`dev` or `feature/*`). Merge to `main` only after the owner approves.
