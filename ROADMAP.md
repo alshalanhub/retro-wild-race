@@ -18,6 +18,12 @@ Started from main v1.22 (22c9552). Preview: /preview-v123/ (baseline for compari
 - Sounds: same sound waits 60ms, other cats' footsteps and jumps silent, other cats' sounds give way when 4 played in 0.15s.
 - Measured (20 sim races, before -> after): race 40.4s -> 36.3s, time in slow motion 4.2% -> 0%, freezes per race 6.4 -> 0, loud sounds peak per 0.25s 7.6 -> 5.5, landing ground visible while airborne 71% -> 78%, head visible 98% -> 100%, ability glow wrong 4.2% of frames -> 0.
 
+### v1.23 additions after owner test (2026-12-14)
+- Every runner starts with a different random item (no lightning at the start).
+- Target marks for every attack item: spear = the target you pick (default: the runner just ahead, or 2nd place when you lead); lightning = everyone ahead; blade = the first runner in its path; trap = the runner right behind you.
+- Pick the spear target by tapping a face on the top progress bar (desktop: T).
+- Camera sits a little higher.
+
 ## Done in v1.22 (owner approved, live 2026-12-13) — Less frustration, clearer controls
 - Play research (360 runner-races): a cat was stunned 13% of the race, 10% of hits came within 3s of the previous one, and the special ability sat full and unused 19% of the time.
 - Grace after a hit is longer (0.9s → 1.6s after the stun): chain hits within 3s went from 10% to 0%, stunned time 13% → 12%.

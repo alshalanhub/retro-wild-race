@@ -48,6 +48,7 @@ See ROADMAP.md for what to build next.
 - Balance check: /home/claude/rwr-test/balance.mjs style script, 720 races, per-cat win %.
 
 ## v1.23 notes
+- aimList(p) says who the held item will hit; spearTarget() uses r.tgtSel (picked by tapping a face on the top bar, pickTgt) or the runner just ahead. Starting items are dealt in startRace.
 - G.fast (1.1) is the global pace; the sim itself is unchanged per sim-second, so balance tests (simulate) are unaffected. Times shown and saved are sim seconds.
 - Don't bring back G.hitstop / G.nm / mid-race G.slow without the owner asking; frame() still supports them.
 - abReady(p) is the single test for the ability glow and the press. Camera state: G.cam.gy (last ground line).
