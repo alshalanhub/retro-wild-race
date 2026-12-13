@@ -7,6 +7,14 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.12 (waiting for owner approval)
+- Owner chose faster running: run speed 410 (was 360, +14%); a race takes about 42s (was about 48s).
+- Weapons scaled with the run speed: blade 685 px/s, spear ramps 640 to 1080 px/s, so they still catch runners the same way.
+- Fix: a runner stuck against a wall under a crumbling bridge kept wall-jumping into the bridge. Bumping a crumbling bridge from below now cracks it, and a ceiling bump while clinging drops the runner for 0.35s.
+- New race board under the place number: all 4 runners in order with a status for each (يركض, مدوّخ, طاح!, وصل + time); the player's row is highlighted.
+- Full screen: the full-screen button now shows on any browser that is not already full screen. Android/desktop/iPad go full screen; iPhone Safari (no full-screen support) gets clear "add to home screen" steps, shown once automatically on the first visit.
+- 720 sims (5 maps, 12 seeds, 3 difficulties) 0 bad; difficulty order kept.
+
 ## Done in v1.11 (owner approved, live 2026-12-13)
 - Owner feedback: weapons too small/hard to see, speeds off, needs more creativity.
 - Blade 44px (was 32), 600 px/s (was 760), glowing ring, ghost trail, ground sparks; red ring after bouncing.

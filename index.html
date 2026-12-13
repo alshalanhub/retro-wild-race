@@ -23,7 +23,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
 #a2hs{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,6,30,.55);padding:0 16px calc(env(safe-area-inset-bottom) + 18px)}
 #a2hs .a2b{display:flex;gap:12px;align-items:center;background:#2a1f5c;border:3px solid #120c2c;border-radius:18px;padding:12px 18px;font-size:18px;max-width:560px;box-shadow:0 6px 0 #120c2c}
-#a2hs b{color:var(--acc)}
+#a2hs b{color:var(--acc)}#a2hs ol{margin:6px 0 10px;padding-inline-start:22px;line-height:1.5}#a2hs .a2ok{padding:6px 26px;font-size:18px}
+#fsb{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font-size:15px;color:#fff;font-weight:700}#fsb.hide{display:none}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -104,11 +105,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="row" id="chars"></div>
   <div class="row m" id="maps"></div>
   <div class="seg" id="diff" role="radiogroup"><button data-d="0" role="radio">سهل</button><button data-d="1" role="radio">عادي</button><button data-d="2" role="radio">صعب</button></div>
-  <div class="btns"><button class="go" id="start">ابدأ السباق</button><button class="ghost shb" id="shopb" aria-label="الأزياء"><svg viewBox="0 0 24 24"><path d="M4 18h16v2H4zM6 17l-2-9 5 4 3-7 3 7 5-4-2 9z"/></svg><span id="mcoins"></span></button><button class="ib hide" id="fsb" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM4 15h2v3h3v2H4zm14 3v-3h2v5h-6v-2z"/></svg></button><button class="ib snd-b" id="mm" aria-label="الصوت"><svg viewBox="0 0 24 24"><path class="sndi" d="M3 9v6h4l5 5V4L7 9H3zm11.5-6.6v2.1A7 7 0 0 1 19 11h2a9 9 0 0 0-6.5-8.6zM20 13.5a2 2 0 1 1-2-2V6h3v1.6h-1.5v5.9z"/></svg></button><button class="ib shk-b" id="ms" aria-label="الاهتزاز"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v12h8V6H8zM2 8h2v8H2zm18 0h2v8h-2z"/><path class="shk-x" d="M3.3 2 22 20.7l-1.4 1.4L1.9 3.4z"/></svg></button></div>
+  <div class="btns"><button class="go" id="start">ابدأ السباق</button><button class="ghost shb" id="shopb" aria-label="الأزياء"><svg viewBox="0 0 24 24"><path d="M4 18h16v2H4zM6 17l-2-9 5 4 3-7 3 7 5-4-2 9z"/></svg><span id="mcoins"></span></button><button class="ib hide" id="fsb" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM4 15h2v3h3v2H4zm14 3v-3h2v5h-6v-2z"/></svg><span>ملء الشاشة</span></button><button class="ib snd-b" id="mm" aria-label="الصوت"><svg viewBox="0 0 24 24"><path class="sndi" d="M3 9v6h4l5 5V4L7 9H3zm11.5-6.6v2.1A7 7 0 0 1 19 11h2a9 9 0 0 0-6.5-8.6zM20 13.5a2 2 0 1 1-2-2V6h3v1.6h-1.5v5.9z"/></svg></button><button class="ib shk-b" id="ms" aria-label="الاهتزاز"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v12h8V6H8zM2 8h2v8H2zm18 0h2v8h-2z"/><path class="shk-x" d="M3.3 2 22 20.7l-1.4 1.4L1.9 3.4z"/></svg></button></div>
  </div>
 </div>
 
-<div id="a2hs" class="hide"><div class="a2b"><svg viewBox="0 0 24 24" width="38" height="38"><path fill="#fff" d="M12 2l4 4h-3v9h-2V6H8zM5 10h4v2H6v8h12v-8h-3v-2h4v12H5z"/></svg><span>اضغط مشاركة ثم <b>إضافة إلى الشاشة الرئيسية</b> وافتح اللعبة من الأيقونة لتلعب بملء الشاشة</span></div></div>
+<div id="a2hs" class="hide"><div class="a2b"><svg viewBox="0 0 24 24" width="38" height="38"><path fill="#fff" d="M12 2l4 4h-3v9h-2V6H8zM5 10h4v2H6v8h12v-8h-3v-2h4v12H5z"/></svg><div><b>العب بملء الشاشة بدون تابز سفاري</b><ol><li>اضغط زر <b>المشاركة</b> (أو <b>⋯</b> ثم مشاركة)</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> وخل «فتح كتطبيق ويب» مفعّل</li><li>افتح اللعبة من أيقونتها</li></ol><button class="go a2ok">تمام</button></div></div></div>
 <div id="hud" class="hide">
  <div class="tb">
   <button class="ib snd-b" id="hm" aria-label="الصوت"><svg viewBox="0 0 24 24"><path class="sndi" d="M3 9v6h4l5 5V4L7 9H3zm11.5-6.6v2.1A7 7 0 0 1 19 11h2a9 9 0 0 0-6.5-8.6zM20 13.5a2 2 0 1 1-2-2V6h3v1.6h-1.5v5.9z"/></svg></button><button class="ib shk-b" id="hs" aria-label="الاهتزاز"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 3v12h8V6H8zM2 8h2v8H2zm18 0h2v8h-2z"/><path class="shk-x" d="M3.3 2 22 20.7l-1.4 1.4L1.9 3.4z"/></svg></button>
@@ -290,17 +291,17 @@ function query(L,x0,x1){const out=[];for(let k=Math.floor(x0/256);k<=Math.floor(
 
 // ============ Physics (shared by runners, AI prediction, blades, traps) ============
 const ZOOM=1.62;
-const GRV=2700,JV=990,RUN=360,STEPUP=16,CONV=150;
+const GRV=2700,JV=990,RUN=410,STEPUP=16,CONV=150;
 function mvAt(s,t){const m=s.mv,k=Math.sin((t+m.ph)*Math.PI*2/m.per);return[s.x0+m.dx*k,s.y0+m.dy*k]}
 function placeMv(s,t){const p=mvAt(s,t);s.x=p[0];s.y=p[1]}
 function stepBody(b,dt,L,jump,tm){
  if(tm===undefined)tm=G.t;
  const tgt=b.spd!==undefined?b.spd:(b.stun>0||b.done)?0:RUN*(b.boost>0?1.5:1)*(b.slow>0?.6:1);
  b.vx=b.spd!==undefined?tgt:b.vx+(tgt-b.vx)*Math.min(1,dt*(tgt>b.vx?5:8));
- b.jumped=0;
+ b.jumped=0;if(b.wjc>0)b.wjc-=dt;
  if(jump&&!(b.stun>0)&&b.spd===undefined){
   if(b.gr||b.coy>0){b.vy=-JV;b.gr=false;b.coy=0;b.jumped=1}
-  else if(b.wall){b.vy=-JV*.9;b.wall=false;b.jumped=3;b.dj=1}
+  else if(b.wall&&!(b.wjc>0)){b.vy=-JV*.9;b.wall=false;b.jumped=3;b.dj=1}
   else if(b.dj>0){b.vy=-JV*.85;b.dj=0;b.jumped=2}}
  b.vy=Math.min(1500,b.vy+GRV*dt);
  // riding: carried by a moving platform, pushed by a conveyor
@@ -315,16 +316,16 @@ function stepBody(b,dt,L,jump,tm){
    if(b.gr&&d<=STEPUP)b.y=s.y-b.h;else if(b.vx>=0){nx=Math.min(nx,s.x-b.w-.01);b.blocked=true}else nx=Math.max(nx,s.x+s.w+.01)}}
  if(b.blocked&&b.spd===undefined)b.vx=0;
  b.x=nx;
- if(b.spd===undefined){b.wall=b.blocked&&!b.gr;if(b.wall){b.dj=1;if(b.vy>130)b.vy=130}}
- const pb=b.y+b.h;let ny=b.y+b.vy*dt,land=null,ls=null,ceil=null;
+ if(b.spd===undefined){b.wall=b.blocked&&!b.gr;if(b.wall&&!(b.wjc>0)){b.dj=1;if(b.vy>130)b.vy=130}}
+ const pb=b.y+b.h;let ny=b.y+b.vy*dt,land=null,ls=null,ceil=null,cs=null;
  for(const s of ss){if(s.down>0||b.x>=s.x+s.w||b.x+b.w<=s.x)continue;
   const tol=s.mv?1.5+Math.abs(s.mv.dy)*Math.PI*2/s.mv.per*dt:.5;
   if(b.vy>=0){if(pb<=s.y+tol&&ny+b.h>=s.y&&(land===null||s.y<land)){land=s.y;ls=s}}
-  else if(!s.ow&&b.y>=s.y+s.h-.5&&ny<s.y+s.h)ceil=Math.max(ceil??-1e9,s.y+s.h)}
+  else if(!s.ow&&b.y>=s.y+s.h-.5&&ny<s.y+s.h&&(ceil===null||s.y+s.h>ceil)){ceil=s.y+s.h;cs=s}}
  const wg=b.gr;b.gr=false;b.on=null;
  if(land!==null){ny=land-b.h;b.landV=b.vy;b.vy=0;b.gr=true;b.dj=1;b.wall=false;b.on=ls;
   if(ls.bp&&b.spd===undefined){b.vy=-JV*1.5;b.gr=false;b.on=null;b.coy=0;b.jumped=4;b.pad=ls}}
- else if(ceil!==null){ny=ceil;b.vy=0}
+ else if(ceil!==null){ny=ceil;b.vy=0;b.bonk=cs;if(b.wall){b.wjc=.35;b.dj=0}}
  b.y=ny;
  if(wg&&!b.gr&&!b.jumped)b.coy=.09;else if(!b.gr)b.coy=Math.max(0,b.coy-dt);
 }
@@ -386,10 +387,10 @@ function usePower(r){
  else if(p==='trap'){G.traps.push({x:r.x-52,y:r.y+r.h-22,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});G.stats.traps++;snd('trap',r)}
  else if(p==='bolt'){G.stats.bolts++;let any=false;for(const o of G.runners)if(o!==r&&!o.finished&&o.respawn<=0&&progress(o)>progress(r)){G.fx.push({k:'bolt',x:o.x+o.w/2,y:o.y+o.h,t:.45,seed:Math.random()*99});hit(o,1.5,r,'زززت!');any=true}
   G.flash=any?.22:.08;snd('bolt',r)}
- else if(p==='blade'){G.blades.push({x:r.x+r.w+2,y:r.y+r.h-46,w:44,h:44,vx:600,vy:0,spd:600,gr:false,coy:0,owner:r,t:3.6,rot:0,bn:0});G.stats.blades++;snd('blade',r)}
- else if(p==='spear'){const o=spearTarget(r);if(o&&o.isPlayer)snd('warn',o);G.spears.push({x:r.x+r.w/2,y:r.y+18,vx:o&&o.x<r.x?-560:560,vy:-260,owner:r,tgt:o,t:4,a:0,age:0});G.stats.spears=(G.stats.spears||0)+1;snd('spear',r)}
+ else if(p==='blade'){G.blades.push({x:r.x+r.w+2,y:r.y+r.h-46,w:44,h:44,vx:685,vy:0,spd:685,gr:false,coy:0,owner:r,t:3.6,rot:0,bn:0});G.stats.blades++;snd('blade',r)}
+ else if(p==='spear'){const o=spearTarget(r);if(o&&o.isPlayer)snd('warn',o);G.spears.push({x:r.x+r.w/2,y:r.y+18,vx:o&&o.x<r.x?-640:640,vy:-260,owner:r,tgt:o,t:4,a:0,age:0});G.stats.spears=(G.stats.spears||0)+1;snd('spear',r)}
 }
-function bladeClear(r,o){const b={x:r.x+r.w+2,y:r.y+r.h-46,w:44,h:44,vx:600,vy:0,spd:600,gr:false,coy:0};for(let t=0;t<1.4;t+=1/60){stepBody(b,1/60,G.lvl,false);if(b.blocked)return false;if(b.x>o.x||b.y>900)return true}return true}
+function bladeClear(r,o){const b={x:r.x+r.w+2,y:r.y+r.h-46,w:44,h:44,vx:685,vy:0,spd:685,gr:false,coy:0};for(let t=0;t<1.4;t+=1/60){stepBody(b,1/60,G.lvl,false);if(b.blocked)return false;if(b.x>o.x||b.y>900)return true}return true}
 
 // ============ AI (same physics and rules as the player, no rubber-banding) ============
 function sim(r,jump,T){
@@ -450,6 +451,7 @@ function update(dt){
   if(r.boost>0&&Math.random()<.5)G.parts.push({x:r.x,y:r.y+10+Math.random()*36,vx:-200,vy:0,l:.25,m:.25,s:3,col:'#ffd23d',k:'line'});
   if(r.gr&&r.vx>200&&Math.floor(r.ph/Math.PI)!==Math.floor(pph/Math.PI)&&Math.abs(r.x-G.cam.x)<900)G.parts.push({x:r.x+6,y:r.y+r.h-2,vx:-60-Math.random()*60,vy:-30-Math.random()*40,l:.3,m:.3,s:3+Math.random()*3,col:'#ffffff',k:'dust'});
   if(r.gr&&r.on&&r.on.cr&&!(r.on.fall>0)&&!(r.on.down>0)){r.on.fall=.55;snd('crack',r)}
+  if(r.bonk){const q=r.bonk;r.bonk=null;if(q.cr&&!(q.fall>0)&&!(q.down>0)){q.fall=.55;snd('crack',r)}}
   const hz=hazardHit(r,r.id);
   if(hz==='spike'){hit(r,1.0,null)}else if(hz){if(hit(r,1.4,hz.owner,'كلاك!')||r.inv>0){hz.dead=true;hz.snap=.4;snd('trap',r)}}
   if(!r.power&&!r.finished)for(const bx of L.boxes)if(!bx.got[r.id]&&ov(r,{x:bx.x-20,y:bx.y-20,w:40,h:40})){bx.got[r.id]=1;r.power=rollPower(r);r.pAt=G.t;r.stats.boxes++;G.fx.push({k:'pick',r,p:r.power,t:.9});if(r.ai){r.ai.pt=0;r.ai.pd=(.3+r.ai.R()*1.2)*(r.ai.pw||1);r.ai.hold=undefined}if(r.isPlayer){bx.pop=.3;burst(bx.x,bx.y,'#ffc23d',12,'spark');snd('pick',r);setPowerIcon(r.power)}break}
@@ -463,7 +465,7 @@ function update(dt){
   else if(b.blocked||b.y>900)b.t=0;
   for(const o of G.runners)if((o!==b.owner||b.bn)&&o.respawn<=0&&ov(b,o,2)){hit(o,1.3,b.owner===o?null:b.owner,'تشاك!');b.t=0;burst(b.x+22,b.y+22,'#e9eef5',16,'spark');break}}
  for(const sp of G.spears){sp.t-=dt;sp.age+=dt;const o=sp.tgt;
-  if(o&&!o.finished&&o.respawn<=0){const dx=o.x+o.w/2-sp.x,dy=o.y+o.h/2-sp.y,d=Math.hypot(dx,dy)||1,v=560+390*Math.min(1,sp.age/.7),k=Math.min(1,dt*5);sp.vx+=(dx/d*v-sp.vx)*k;sp.vy+=(dy/d*v-sp.vy)*k;
+  if(o&&!o.finished&&o.respawn<=0){const dx=o.x+o.w/2-sp.x,dy=o.y+o.h/2-sp.y,d=Math.hypot(dx,dy)||1,v=640+440*Math.min(1,sp.age/.7),k=Math.min(1,dt*5);sp.vx+=(dx/d*v-sp.vx)*k;sp.vy+=(dy/d*v-sp.vy)*k;
    if(d<40){hit(o,1.4,sp.owner,'طاخ!');sp.t=0;burst(sp.x,sp.y,'#ffd27a',16,'spark')}}
   else sp.vy+=900*dt;
   sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;sp.a=Math.atan2(sp.vy,sp.vx);if(sp.y>1000)sp.t=0}
@@ -804,6 +806,15 @@ function drawSpeedLines(rdt,p){
  if(!G.sl.length)return;c.setTransform(SC,0,0,SC,0,0);c.lineCap='round';
  for(const l of G.sl){l.x-=l.v*rdt;c.strokeStyle='rgba(255,255,255,'+(.55*G.slI).toFixed(3)+')';c.lineWidth=l.w;c.beginPath();c.moveTo(l.x,l.y);c.lineTo(l.x+l.len,l.y);c.stroke()}
  G.sl=G.sl.filter(l=>l.x+l.len>0);if(G.sl.length>80)G.sl.splice(0,G.sl.length-80)}
+function boardOrder(){return[...G.runners].sort((a,b)=>a.finished&&b.finished?a.place-b.place:a.finished?-1:b.finished?1:progress(b)-progress(a))}
+function drawBoard(x,y){const rows=boardOrder(),rh=30,w=142;c.save();c.textBaseline='middle';
+ for(let i=0;i<rows.length;i++){const r=rows[i],ry=y+i*(rh+4);let tag,col;
+  if(r.finished){tag='وصل '+r.time.toFixed(1);col='#8ff4a0'}else if(r.respawn>0){tag='طاح!';col='#ff5c7a'}else if(r.stun>0){tag='مدوّخ';col='#ffb03d'}else{tag='يركض';col='rgba(255,255,255,.8)'}
+  c.beginPath();c.roundRect(x,ry,w,rh,10);c.fillStyle=r.isPlayer?'rgba(255,194,61,.38)':'rgba(20,12,48,.55)';c.fill();if(r.isPlayer){c.lineWidth=2;c.strokeStyle='#ffc23d';c.stroke()}
+  c.direction='ltr';c.textAlign='left';c.font='800 18px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=4;c.strokeStyle=OL;c.strokeText(i+1,x+8,ry+rh/2+1);c.fillStyle=i===0?'#ffc23d':'#fff';c.fillText(i+1,x+8,ry+rh/2+1);
+  c.save();c.translate(x+44,ry+rh/2+4);c.scale(.56,.56);if(r.respawn>0)c.globalAlpha=.45;drawHead(c,r.C,{t:0,stun:r.stun,hat:r.isPlayer?PROG.hat:null});c.restore();
+  c.direction='rtl';c.textAlign='right';c.font='700 15px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=3.5;c.strokeText(tag,x+w-8,ry+rh/2+1);c.fillStyle=col;c.fillText(tag,x+w-8,ry+rh/2+1)}
+ c.restore()}
 function drawHUD(t){
  c.setTransform(SC,0,0,SC,0,0);c.direction='rtl';c.lineJoin='round';c.miterLimit=2;const p=G.player,L=G.lvl;
  if(p&&p.power==='spear'&&G.mode==='race'){const tg=spearTarget(p),slot=Math.floor((G.t-(p.pAt||0))/TGT_T);if(G.tgtSlot!==slot){G.tgtSlot=slot;snd('tick')}
@@ -819,7 +830,8 @@ function drawHUD(t){
   const rk=rankOf(p)+1,lx=Math.max(16,SAFE.l+12);c.textAlign='left';c.direction='ltr';
   c.font='800 46px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=6;c.strokeStyle=OL;c.strokeText(rk,lx,by+30);c.fillStyle=rk===1?'#ffc23d':'#fff';c.fillText(rk,lx,by+30);
   const w=c.measureText(rk).width;c.font='800 22px "Baloo Bhaijaan 2",sans-serif';c.strokeText('/4',lx+w+2,by+28);c.fillStyle='#fff';c.fillText('/4',lx+w+2,by+28);
-  c.font='700 16px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=4;const ts=G.t.toFixed(1)+'s';c.strokeText(ts,lx,by+52);c.fillText(ts,lx,by+52)}
+  c.font='700 16px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=4;const ts=G.t.toFixed(1)+'s';c.strokeText(ts,lx,by+52);c.fillText(ts,lx,by+52)
+  drawBoard(lx,by+66)}
  if(G.mode==='count'){const n=Math.ceil(G.count-.6),fr=(G.count-.6)%1;c.textAlign='center';c.direction='rtl';const txt=n>=1?String(n):'';const s=1+(n>=1?fr:Math.max(0,G.count*2))*.5;
   c.save();c.translate(VW/2,H*.42);c.scale(s,s);c.font='800 96px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=10;c.strokeStyle=OL;c.strokeText(txt,0,0);c.fillStyle=n>=1?'#fff':'#ffc23d';c.fillText(txt,0,0);c.restore()}
  if(false){c.textAlign='center';c.globalAlpha=1-G.t/.8;c.font='800 96px "Baloo Bhaijaan 2",sans-serif';c.lineWidth=10;c.strokeStyle=OL;c.strokeText('انطلق!',VW/2,H*.42);c.fillStyle='#ffc23d';c.fillText('انطلق!',VW/2,H*.42);c.globalAlpha=1}
@@ -894,8 +906,11 @@ function togglePause(f){if(G.mode!=='race'&&G.mode!=='count')return;G.paused=f??
 document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePause(true)});
 function goFull(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement){try{const pr=f.call(d,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}}
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),STANDALONE=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
-if(IOS&&!STANDALONE&&!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)){$('#fsb').classList.remove('hide')}
-$('#fsb').onclick=()=>{$('#a2hs').classList.toggle('hide')};$('#a2hs').onclick=()=>$('#a2hs').classList.add('hide');
+const HASFS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+function updFsb(){const on=document.fullscreenElement||document.webkitFullscreenElement;$('#fsb').classList.toggle('hide',STANDALONE||!!on)}
+updFsb();document.addEventListener('fullscreenchange',updFsb);document.addEventListener('webkitfullscreenchange',updFsb);
+$('#fsb').onclick=()=>{A.init();snd('click');if(HASFS)goFull();else $('#a2hs').classList.remove('hide')};$('#a2hs').onclick=()=>$('#a2hs').classList.add('hide');
+if(IOS&&!STANDALONE&&!HASFS&&!store.get('a2hs',0)){store.set('a2hs',1);setTimeout(()=>$('#a2hs').classList.remove('hide'),900)}
 $('#start').onclick=()=>{A.init();snd('click');goFull();startRace()};
 $('#mm').onclick=$('#hm').onclick=()=>{A.init();A.cycle();snd('click')};
 $('#ms').onclick=$('#hs').onclick=()=>{A.init();setShake(!G.shakeOn);if(G.shakeOn){G.shake=8;buzz(25)}snd('click')};
