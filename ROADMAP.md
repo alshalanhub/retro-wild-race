@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.11 on feature/v111 (waiting for owner approval)
+## Done in v1.11 (owner approved, live 2026-12-13)
 - Owner feedback: weapons too small/hard to see, speeds off, needs more creativity.
 - Blade 44px (was 32), 600 px/s (was 760), glowing ring, ghost trail, ground sparks; red ring after bouncing.
 - Spear drawn bigger with thicker shaft, fire trail and glow; speed ramps 560 to 950 px/s (was 1350), life 4s, hit radius 40.
