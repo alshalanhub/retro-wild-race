@@ -66,6 +66,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #bp.empty{filter:grayscale(.8) brightness(.7)}
 #ba{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + clamp(78px,22vh,112px) + 14px);width:clamp(62px,17vh,84px);height:clamp(62px,17vh,84px);background:rgba(20,12,48,.7);pointer-events:auto;touch-action:none;border-color:rgba(255,255,255,.35)}
 #ba canvas{width:100%;height:100%}
+#ba.no{animation:abno .35s}@keyframes abno{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 #ba.full{border-color:#fff;animation:abp .7s ease-in-out infinite alternate}
 @keyframes abp{from{transform:scale(1);box-shadow:0 0 0 rgba(255,210,61,0)}to{transform:scale(1.08);box-shadow:0 0 22px rgba(255,210,61,.9)}}
 .cb.on{transform:scale(.9)}
@@ -469,7 +470,7 @@ function useAbility(r){if(r.ab<1||r.stun>0||r.finished||r.respawn>0)return false
  else if(id==='raccoon'){const tp=(x,y)=>G.traps.push({x,y,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});const ah=racAhead(r);// v1.21: smart trap rain, behind if anyone is chasing, otherwise thrown in front of the runner ahead
   if(!ah||G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)){for(const dx of[52,150,250])tp(r.x-dx,r.y+r.h-22)}else{for(const dx of[150,290]){tp(ah.x+ah.w+dx,ah.y+ah.h-60);G.traps[G.traps.length-1].safe=1}burst(ah.x+ah.w+200,ah.y-30,'#c58cff',10,'star')}
   r.boost=Math.max(r.boost,.6);G.stats.traps+=3;snd('trap',r)}
- else if(id==='falcon'){r.glide=3.5;if(r.vy>-150)r.vy=-150;r.gr=false;r.on=null;snd('shield',r)}
+ else if(id==='falcon'){r.glide=3.5;if(r.gr)r.vy=-JV*.8;else if(r.vy>-150)r.vy=-150;r.gr=false;r.on=null;r.coy=0;snd('shield',r)}// v1.21: on the ground the umbrella now hops first, before it was cancelled by the landing at once
  return true}
 function racAhead(r){let b=null;for(const o of G.runners)if(o!==r&&o.respawn<=0&&!o.finished&&o.x>r.x+40&&o.x<r.x+700&&(!b||o.x<b.x))b=o;return b}
 function aiAbility(r,dt){const a=r.ai;if(r.ab<1||r.stun>0||r.finished)return false;a.abT=(a.abT||0)+dt;if(a.abW===undefined)a.abW=a.atk!==undefined?2+a.R()*6:0;if(a.abT<a.abW)return false;
@@ -1004,7 +1005,7 @@ let abDrawn=-1;
 function drawAbBtn(){const p=G.player;if(!p)return;const v=Math.round(p.ab*40)/40;if(v===abDrawn)return;abDrawn=v;const k=$('#bai'),x=k.getContext('2d'),A2=ABS[p.C.id];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,120);
  x.lineWidth=9;x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(60,60,50,0,7);x.stroke();x.strokeStyle=A2.c;x.lineCap='round';x.beginPath();x.arc(60,60,50,-Math.PI/2,-Math.PI/2+Math.PI*2*v);x.stroke();
  x.save();x.translate(60,70);x.scale(1.25,1.25);if(v<1)x.globalAlpha=.45;drawHead(x,p.C,{t:0,hat:PROG.hat});x.restore();$('#ba').classList.toggle('full',v>=1)}
-$('#ba').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();press('a')},{passive:false});
+let abAt=0;const abGo=e=>{e.preventDefault();e.stopPropagation();const n=performance.now();if(n-abAt<250)return;abAt=n;press('a')};$('#ba').addEventListener('pointerdown',abGo,{passive:false});$('#ba').addEventListener('touchstart',abGo,{passive:false});// v1.21: touch fallback for iPhone
 function setPowerIcon(p){const k=$('#bpi'),x=k.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,96,96);$('#bp').classList.toggle('empty',!p);if(p){x.translate(48,48);drawIcon(x,p,44)}else{x.translate(48,48);x.fillStyle='rgba(255,255,255,.5)';x.font='800 44px "Baloo Bhaijaan 2",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('?',0,4)}}
 
 // ============ Loop ============
@@ -1099,7 +1100,8 @@ function drawMenu(t){
 }
 
 // ============ Input ============
-function press(kind){A.init();if(G.mode!=='race'&&G.mode!=='count')return;if(G.paused)return;if(HAP&&G.shakeOn){if(G.hapAt&&G.t-G.hapAt<.6){G.hapAt=0;try{HAP.click()}catch(e){}}else if(kind==='p'&&G.player&&G.player.power){try{HAP.click()}catch(e){}}}if(kind==='j'){input.jump=true;flashBtn('#bj')}else if(kind==='a'){input.abil=true;flashBtn('#ba')}else{input.use=true;flashBtn('#bp')}}
+function press(kind){A.init();if(G.mode!=='race'&&G.mode!=='count')return;if(G.paused)return;if(HAP&&G.shakeOn){if(G.hapAt&&G.t-G.hapAt<.6){G.hapAt=0;try{HAP.click()}catch(e){}}else if(kind==='p'&&G.player&&G.player.power){try{HAP.click()}catch(e){}}}if(kind==='j'){input.jump=true;flashBtn('#bj')}else if(kind==='a'){const p=G.player;if(p&&G.mode==='race'&&(p.ab<1||p.stun>0)&&!p.finished){abNo(p)}else{input.abil=true;flashBtn('#ba')}}else{input.use=true;flashBtn('#bp')}}
+function abNo(p){const b=$('#ba');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');clearTimeout(b._n);b._n=setTimeout(()=>b.classList.remove('no'),400);snd('click');if(G.t-(G.abNoAt||-9)>1.5){G.abNoAt=G.t;feed(p.stun>0?'انتظر لين تصحى!':'القوة تشحن… '+Math.floor(p.ab*100)+'%','#c9c2e8',p)}}
 function flashBtn(s){const e=$(s);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),110)}
 addEventListener('pointerdown',e=>{
  if(G.mode!=='race'&&G.mode!=='count')return;if(e.target.closest('button,.pan,#ba'))return;
@@ -1123,7 +1125,7 @@ function updFsb(){const on=document.fullscreenElement||document.webkitFullscreen
 updFsb();document.addEventListener('fullscreenchange',updFsb);document.addEventListener('webkitfullscreenchange',updFsb);
 // v1.19: Safari zooms the page on fast repeated taps or pinches, which can lose a race. Block it everywhere in the game.
 (()=>{const no=e=>e.preventDefault();let lt=0;const inRace=()=>G.mode==='race'||G.mode==='count';
- document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1){e.preventDefault();return}if(inRace()&&!(e.target.closest&&e.target.closest('button,.pan,input,a,label')))e.preventDefault()},{passive:false});
+ document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1){e.preventDefault();return}if(inRace()&&!(e.target.closest&&e.target.closest('button,.pan,input,a,label,#ba')))e.preventDefault()},{passive:false});
  document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target.closest?e.target:null;if(n-lt<380&&!(t&&t.closest('input,a,label'))){e.preventDefault();const b=t&&t.closest('button');if(b&&!inRace())b.click()}lt=n},{passive:false});
  for(const k of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(k,no,{passive:false});
  const vv=window.visualViewport,vm=document.querySelector('meta[name=viewport]');
