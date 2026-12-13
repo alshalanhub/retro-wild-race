@@ -21,7 +21,7 @@ Started from main v1.22 (22c9552). Preview: /preview-v123/ (baseline for compari
 ### v1.23 additions after owner test (2026-12-14)
 - Every runner starts with a different random item (no lightning at the start).
 - Target marks for every attack item: spear = the target you pick (default: the runner just ahead, or 2nd place when you lead); lightning = everyone ahead; blade = the first runner in its path; trap = the runner right behind you.
-- Pick the spear target by tapping a face on the top progress bar (desktop: T).
+- A row of rival faces under the place number shows who the item will hit; with a spear, tap a face to pick the target (desktop: T).
 - Camera sits a little higher.
 
 ## Done in v1.22 (owner approved, live 2026-12-13) — Less frustration, clearer controls
