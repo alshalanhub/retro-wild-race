@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.12 (waiting for owner approval)
+## Done in v1.12 (owner approved, live 2026-12-13)
 - Owner chose faster running: run speed 410 (was 360, +14%); a race takes about 42s (was about 48s).
 - Weapons scaled with the run speed: blade 685 px/s, spear ramps 640 to 1080 px/s, so they still catch runners the same way.
 - Fix: a runner stuck against a wall under a crumbling bridge kept wall-jumping into the bridge. Bumping a crumbling bridge from below now cracks it, and a ceiling bump while clinging drops the runner for 0.35s.
