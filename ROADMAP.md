@@ -7,6 +7,21 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## Done in v1.15 (owner approved, live 2026-12-13)
+- Owner asked for more ambition; first big idea: a special power per character.
+- Meter fills over 15s of racing (+25% per power box). Own round button above the power button (keys Q / S / Down). Button glows when full; banner "قوتك جاهزة".
+- Fox اندفاعة: 0.8s dash at 1.75x speed, can't be hit. Squirrel قفزة صاروخ: rocket jump (1.45x), 2 extra air jumps, short turbo. Raccoon مطر الفخاخ: 3 traps behind. Falcon تحليق: 3.5s glide (slow fall, 1.3x speed), wings drawn.
+- AI uses powers smartly (fox dash only on a clear path, squirrel/falcon to save a fall, raccoon when rivals are behind); easy rivals use them late.
+- Balance (normal, AI per character avg place): falcon 2.40, fox 2.28, raccoon 2.70, squirrel 2.57.
+- Ability name on each character card in the menu.
+- 480 sims 0 bad; difficulty order kept (player avg place easy 1.94, normal 2.66, hard 2.88).
+- Owner: wants to know who is ahead (to aim the spear), clearer colours/shapes, no extra words like "انتبه للشوك".
+- Each character has a team colour (fox orange, squirrel teal, raccoon purple, falcon red): coloured ring under rivals' feet, big numbered place pin above each rival (the one right ahead of you pulses bigger), edge arrow with head for the runner right ahead when off screen, bigger coloured heads on the top progress bar.
+- Spear target is now a white crosshair above the target (not red, so it isn't confused with the falcon).
+- Banners now only: who hit you, falls (who knocked whom). Removed spikes, shield, "you hit X" and "power ready" banners.
+- Re-ran 216 sims 0 bad (render path exercised): easy 1.93, normal 2.61, hard 2.92.
+- Preview link: /preview/ on the live site holds the candidate version (no service worker, noindex). Update it with each new candidate before asking to merge.
+
 ## Done in v1.14 (owner approved, live 2026-12-13)
 - Owner: the left race board was too small and not needed; comic hit words not needed; iPhone doesn't vibrate; wants bigger ambition.
 - Removed the race board and the hit words.
