@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.14 (waiting for owner approval)
+## Done in v1.14 (owner approved, live 2026-12-13)
 - Owner: the left race board was too small and not needed; comic hit words not needed; iPhone doesn't vibrate; wants bigger ambition.
 - Removed the race board and the hit words.
 - New event banner (top centre, big, 2.4s, max 2): who hit you and with what, who you hit, who fell, who knocked whom off ("طيّحت X!"), shield blocks. Head of the runner on each banner.
