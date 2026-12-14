@@ -47,6 +47,13 @@ See ROADMAP.md for what to build next.
 - `moments(p)` runs from `render` only (never in simulations): near-miss on blades/traps (`o.nc`/`o.nm` flags, `G.nmAt` 3s cooldown, `G.nm` short time-scale in `frame`) and photo finish (`G.pf`, uses `G.slow`).
 - Balance check: /home/claude/rwr-test/balance.mjs style script, 720 races, per-cat win %.
 
+## v1.23 notes
+- aimList(p) says who the held item will hit; spearTarget() uses r.tgtSel (picked by tapping a face in the target row under the place number, pickTgt) or the runner just ahead. Starting items are dealt in startRace.
+- G.fast (1.1) is the global pace; the sim itself is unchanged per sim-second, so balance tests (simulate) are unaffected. Times shown and saved are sim seconds.
+- Don't bring back G.hitstop / G.nm / mid-race G.slow without the owner asking; frame() still supports them.
+- abReady(p) is the single test for the ability glow and the press. Camera state: G.cam.gy (last ground line).
+- tools/make_preview.py takes an output path; previews get a test-only probe: ?perf=1 (frame timing overlay at the finish), ?bot=1 (computer drives your cat).
+
 ## v1.22 notes
 - `tips()` (called from the HUD draw, never in simulations) drives DOM bubbles #tj/#tp/#ta. `store 'tut'` counts tutorial races (first 3). Comments inside one-line code must use /* */, not //, or the rest of the line is lost.
 - `hit()`: inv = stun + 1.6s.
