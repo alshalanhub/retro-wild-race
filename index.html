@@ -464,13 +464,14 @@ function word(){}
 let BOXG=null;
 const WPN={'تشاك!':'بالمنشار','طاخ!':'بالرمح','زززت!':'بالصاعقة','كلاك!':'بالفخ'};
 function feed(txt,col,who){if(G.auto)return;G.feed=(G.feed||[]).filter(f=>f.t>0);G.feed.unshift({txt,col,who,t:1.9});if(G.feed.length>2)G.feed.length=2}
+const STUNK=.7;
 function hit(o,dur,src,wd){
  if(o.inv>0||o.respawn>0||o.finished)return false;
  if(o.shield>0){if(wd)word(o.x+o.w/2,o.y-40,'صدّ!','#8ff4ff');o.shield=0;o.inv=.6;burst(o.x+o.w/2,o.y+o.h/2,'#8ff4ff',14,'spark');snd('block',o);G.stats.blocks++;if(o.isPlayer||src&&src.isPlayer){o.hf=.1}return false}
  if(wd)word(o.x+o.w/2,o.y-40,wd,'#ffe14d');
  o.lastBy=src;o.lastAt=G.t;
  if(o.isPlayer&&src)feed(src.C.name+' ضربك '+(WPN[wd]||''),TEAM[src.C.id],src);
- o.stun=dur;o.inv=dur+1.6;/* v1.22: longer grace after a hit, fewer chain hits */o.vy=-430;o.gr=false;o.boost=0;o.stats.hits++;
+ o.stun=dur*STUNK;o.inv=dur+1.6;/* v1.24: dizzy 30% shorter, same grace after it *//* v1.22: longer grace after a hit, fewer chain hits */o.vy=-430;o.gr=false;o.boost=0;o.stats.hits++;
  burst(o.x+o.w/2,o.y+10,'#ffe14d',10,'star');snd('hit',o);if(o.isPlayer){G.shake=14;buzz(60)}else if(src&&src.isPlayer)G.shake=5;
  o.hf=.14;o.sq=.32;if(src&&(o.isPlayer||src.isPlayer)){snd('impact',o);if(o.isPlayer&&G.shakeOn&&!RM)G.cam.z+=.04}
  G.events.push({t:G.t,k:'hit',who:o.C.id,by:src?src.C.id:'spike'});return true}
@@ -493,8 +494,8 @@ const TEAM={fox:'#ff8a1e',squirrel:'#1fd6c8',raccoon:'#b98cff',falcon:'#ff3b5c'}
 const AB_T=15,ABS={fox:{n:'اندفاعة',c:'#ff9a3d'},squirrel:{n:'قفزة صاروخ',c:'#5ff3e3'},raccoon:{n:'مطر الفخاخ',c:'#c58cff'},falcon:{n:'مظلة',c:'#ffd23d'}};
 function useAbility(r){if(r.ab<1||r.stun>0||r.finished||r.respawn>0)return false;r.ab=0;r.abReady=false;r.stats.abil=(r.stats.abil||0)+1;G.stats.abil=(G.stats.abil||0)+1;const id=r.C.id,cx=r.x+r.w/2,cy=r.y+r.h/2;
  G.fx.push({k:'abil',r,t:.7});burst(cx,cy,ABS[id].c,16,'star');
- if(id==='fox'){r.dash=.8;r.inv=Math.max(r.inv,.85);r.boost=0;snd('speed',r);if(r.isPlayer&&!RM&&G.shakeOn){G.cam.kick=-6;G.shake=Math.max(G.shake,4)}}
- else if(id==='squirrel'){r.vy=-JV*1.45;r.gr=false;r.on=null;r.coy=0;r.jb=0;r.dj=1;r.xj=2;r.boost=Math.max(r.boost,1.4);r.flip=.38;r.sq=-.45;snd('boing',r);burst(cx,r.y+r.h,'#5ff3e3',2,'ring')}
+ if(id==='fox'){r.dash=.7;r.inv=Math.max(r.inv,.75);r.boost=0;snd('speed',r);if(r.isPlayer&&!RM&&G.shakeOn){G.cam.kick=-6;G.shake=Math.max(G.shake,4)}}
+ else if(id==='squirrel'){r.vy=-JV*1.45;r.gr=false;r.on=null;r.coy=0;r.jb=0;r.dj=1;r.xj=2;r.boost=Math.max(r.boost,1.7);r.flip=.38;r.sq=-.45;snd('boing',r);burst(cx,r.y+r.h,'#5ff3e3',2,'ring')}
  else if(id==='raccoon'){const tp=(x,y)=>G.traps.push({x,y,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});const ah=racAhead(r);// v1.21: smart trap rain, behind if anyone is chasing, otherwise thrown in front of the runner ahead
   if(!ah||G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)){for(const dx of[52,150,250])tp(r.x-dx,r.y+r.h-22)}else{for(const dx of[150,290]){tp(ah.x+ah.w+dx,ah.y+ah.h-60);G.traps[G.traps.length-1].safe=1}burst(ah.x+ah.w+200,ah.y-30,'#c58cff',10,'star')}
   r.boost=Math.max(r.boost,.6);G.stats.traps+=3;snd('trap',r)}

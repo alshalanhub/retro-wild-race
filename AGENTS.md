@@ -47,6 +47,9 @@ See ROADMAP.md for what to build next.
 - `moments(p)` runs from `render` only (never in simulations): near-miss on blades/traps (`o.nc`/`o.nm` flags, `G.nmAt` 3s cooldown, `G.nm` short time-scale in `frame`) and photo finish (`G.pf`, uses `G.slow`).
 - Balance check: /home/claude/rwr-test/balance.mjs style script, 720 races, per-cat win %.
 
+## v1.24 notes
+- STUNK (.7) scales the dizzy time in hit(); o.inv still uses the full duration.
+
 ## v1.23 notes
 - aimList(p) says who the held item will hit; spearTarget() uses r.tgtSel (picked by tapping a face in the target row under the place number, pickTgt) or the runner just ahead. Starting items are dealt in startRace.
 - G.fast (1.1) is the global pace; the sim itself is unchanged per sim-second, so balance tests (simulate) are unaffected. Times shown and saved are sim seconds.
