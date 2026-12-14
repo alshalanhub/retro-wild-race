@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.25 (waiting for owner approval) — Stages, speeds, cameras
+## Done in v1.25 (owner approved, live 2026-12-14) — Stages, speeds, cameras
 - Each map has its own signature pieces (city gaps/towers/routes, desert drops/stairs/bounce, snow conveyors/crumble/islands, jungle ferries/bounce/elevators, volcano crumble/elevators/spikes).
 - Every track has three parts: easy warm-up (first 20%), main (20–80%), dense final stretch (last 20%). Flat filler cut to 85% (80% in the final part).
 - Research (res.mjs, 4 seeds x 5 maps): time in quiet stretches over 3s 22.7% -> 15.1%, longest quiet 7.6s -> ~4.4s, rank changes up.
