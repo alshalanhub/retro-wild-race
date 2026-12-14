@@ -321,14 +321,18 @@ function genLevel(seed,map){
  const pick=a=>a[Math.floor(R()*a.length)],rr=(a,b)=>a+R()*(b-a);
  const solid=(x,y,w,h,ow,ex)=>{const o={x,y,w,h,ow:!!ow,...ex};if(o.mv){o.x0=x;o.y0=y}L.solids.push(o);return o};
  const deco=(x,w,y)=>{for(let d=x+70;d<x+w-50;d+=rr(170,420))L.decor.push({x:d,y,k:Math.floor(R()*3),s:rr(.8,1.15),f:R()<.5})};
- const flat=w=>{solid(cx,gy,w,1500-gy);deco(cx,w,gy);cx+=w};
+ let FLK=1;const flat=w=>{w*=FLK;solid(cx,gy,w,1500-gy);deco(cx,w,gy);cx+=w};
  const cp=()=>L.cps.push({x:cx+30,y:gy});
  const box=(x,y)=>L.boxes.push({x,y,got:{},pop:0,ph:R()*6});
  flat(1250);L.cps.push({x:60,y:gy});L.sy=gy;
  const NEW=['elevator','ferry','bounce','crumble','conveyor'];
- const END=14200,pats=['gap','gap','gapup','wall','wall','tower','drop','spikes','spikes','stairs','routes','islands',...NEW,...[[],[],[],['ferry','ferry','bounce','bounce','crumble','crumble'],['crumble','crumble','elevator','elevator','conveyor','conveyor']][map]];
+ /* v1.25: each map has its own signature pieces, and a track runs in three parts: a warm-up, the main run, and a final stretch built from the signature pieces with shorter flats */
+ const SIG=[['gap','gapup','tower','routes','wall'],['drop','spikes','stairs','bounce','conveyor'],['conveyor','crumble','islands','spikes','gap'],['ferry','bounce','islands','elevator','gapup'],['crumble','elevator','spikes','conveyor','tower']][map]||[];
+ const EASY=['gap','wall','drop','stairs','spikes'];
+ const END=14200,pats=['gap','gap','gapup','wall','wall','tower','drop','spikes','spikes','stairs','routes','islands',...NEW,...SIG,...SIG];
  while(cx<END){
-  let p=pick(pats);if(p===prev)p=pick(pats);prev=p;cp();
+  const part=cx<END*.2?0:cx<END*.8?1:2,pool=part===0?EASY:part===1?pats:[...SIG,...SIG,'gap','spikes'];FLK=part===2?.8:.85;
+  let p=pick(pool);if(p===prev)p=pick(pool);prev=p;cp();
   if(p==='gap'||p==='gapup'){flat(rr(220,360));let ng,g;
    if(p==='gapup'&&gy>330){ng=gy-rr(40,70);g=rr(90,130)}else{ng=clamp(gy+pick([0,0,30,60,-30]),300,450);g=ng<gy?rr(90,125):rr(110,175)}
    cx+=g;gy=ng;flat(rr(220,320))}
@@ -363,7 +367,7 @@ function mvAt(s,t){const m=s.mv,k=Math.sin((t+m.ph)*Math.PI*2/m.per);return[s.x0
 function placeMv(s,t){const p=mvAt(s,t);s.x=p[0];s.y=p[1]}
 function stepBody(b,dt,L,jump,tm){
  if(tm===undefined)tm=G.t;
- const tgt=b.spd!==undefined?b.spd:(b.stun>0||b.done)?0:RUN*(b.boost>0?1.5:1)*(b.dash>0?1.75:1)*(b.glide>0&&!b.gr?1.3:1)*(b.slow>0?.6:1);
+ const tgt=b.spd!==undefined?b.spd:(b.stun>0||b.done)?0:RUN*(b.boost>0?1.5:1)*(b.dash>0?1.75:1)*(b.glide>0&&!b.gr?1.3:1)*(b.slow>0?.6:1)*(b.draft>0?1.1:1);
  b.vx=b.spd!==undefined?tgt:b.vx+(tgt-b.vx)*Math.min(1,dt*(tgt>b.vx?5:8));
  b.jumped=0;if(b.wjc>0)b.wjc-=dt;
  if(jump&&!(b.stun>0)&&b.spd===undefined){
@@ -558,7 +562,7 @@ function update(dt){
   if(!r.finished&&r.ab<1){r.ab=Math.min(1,r.ab+dt/(G.daily&&G.daily.tw==="charge"?AB_T/2:AB_T));if(r.ab>=1&&!r.abReady){r.abReady=true;if(r.isPlayer)snd('pick',r)}}
   if(inp.abil)useAbility(r);
   if(inp.jump)r.jb=.143;
-  r.stun=Math.max(0,r.stun-dt);r.inv=Math.max(0,r.inv-dt);r.boost=Math.max(0,r.boost-dt);r.shield=Math.max(0,r.shield-dt);r.slow=Math.max(0,r.slow-dt);
+  r.stun=Math.max(0,r.stun-dt);r.inv=Math.max(0,r.inv-dt);r.boost=Math.max(0,r.boost-dt);/* v1.25: slipstream, half a second close behind another runner gives +10% speed */if(!r.finished&&r.stun<=0&&r.respawn<=0&&G.mode==='race'){const near=G.runners.some(o=>o!==r&&!o.finished&&!o.out&&o.respawn<=0&&o.x-r.x>24&&o.x-r.x<240&&Math.abs(o.y-r.y)<40);r.dc=near?(r.dc||0)+dt:0;if(r.dc>.5)r.draft=.35}r.draft=Math.max(0,(r.draft||0)-dt);r.shield=Math.max(0,r.shield-dt);r.slow=Math.max(0,r.slow-dt);
   r.jb=Math.max(0,r.jb-dt);
   const wg=r.gr;
   stepBody(r,dt,L,r.jb>0&&!r.finished);
@@ -880,7 +884,7 @@ function render(rdt){
  // v1.23 camera: it holds the last ground line low on screen, so the landing spot and what comes next stay in view during a jump.
  // Going below that line it follows down and looks ahead; a very high jump zooms out just enough to keep the cat and the ground in frame.
  const mo=G.shakeOn&&!RM,feet=p.y+p.h;if(G.cam.gy==null||p.gr||p.respawn>0)G.cam.gy=feet;const gy=G.cam.gy;
- let ty=Math.min(gy-104,p.y+128),zt=G.slow>0&&mo?ZOOM+.2:p.boost>0&&mo?ZOOM-.1:ZOOM;
+ /* v1.25: on the ground the camera leans toward the ground height ~320px ahead, so you see a drop or a climb coming */let ga=gy;if(p.gr&&p.respawn<=0){const ax=p.x+320;for(const s of query(G.lvl,ax,ax))if(s.h>=600&&!s.pf&&s.x<=ax&&s.x+s.w>=ax){ga=s.y;break}}G.cam.ga=lerp(G.cam.ga??gy,ga,1-Math.exp(-rdt*3));let ty=Math.min(gy+clamp(G.cam.ga-gy,-120,140)*.45-104,p.y+128),zt=G.slow>0&&mo?ZOOM+.2:p.boost>0&&mo?ZOOM-.1:ZOOM;
  if(feet>gy+8)ty=feet-60+clamp(p.vy*.14,0,120);
  else if(!p.gr){const span=gy+25-(p.y-35),zf=clamp(H*.95/span,1.1,ZOOM);if(zf<zt){zt=zf;ty=(gy+25+p.y-35)/2}}
  const tx=p.x+VW*((p.boost>0||p.dash>0)&&mo?.25:.22)/G.cam.z;
@@ -991,7 +995,7 @@ function drawWave(x0,yb,t){const w=G.wave,fx=w.x;if(fx<x0-120)return;const [c1,c
  c.restore();
  if(Math.random()<.6)G.parts.push({x:fx+4,y:G.cam.y+(Math.random()-.5)*H/G.cam.z,vx:160+Math.random()*140,vy:-60-Math.random()*120,l:.5,m:.5,s:3+Math.random()*3,col:c2,k:'spark'})}
 function drawSpeedLines(rdt,p){
- const want=RM||!G.shakeOn||G.mode!=='race'?0:p.boost>0?1:0;/* v1.23: fewer, fainter lines kept to the edges */G.slI=lerp(G.slI,want,1-Math.exp(-rdt*(want>G.slI?10:4)));
+ const want=RM||!G.shakeOn||G.mode!=='race'?0:p.boost>0?1:p.draft>0?.55:0;/* v1.23: fewer, fainter lines kept to the edges; v1.25: lighter lines in a slipstream */G.slI=lerp(G.slI,want,1-Math.exp(-rdt*(want>G.slI?10:4)));
  if(G.slI>.03&&rdt>0){let n=G.slI*rdt*26;while(n>0){if(n>=1||Math.random()<n){const top=Math.random()<.5,y=top?Math.random()*H*.24:H*.8+Math.random()*H*.2;G.sl.push({x:VW+Math.random()*80,y,len:90+Math.random()*190,v:1700+Math.random()*1500,w:1.5+Math.random()*2.5})}n--}}
  if(!G.sl.length)return;c.setTransform(SC,0,0,SC,0,0);c.lineCap='round';
  for(const l of G.sl){l.x-=l.v*rdt;c.strokeStyle='rgba(255,255,255,'+(.35*G.slI).toFixed(3)+')';c.lineWidth=l.w;c.beginPath();c.moveTo(l.x,l.y);c.lineTo(l.x+l.len,l.y);c.stroke()}
