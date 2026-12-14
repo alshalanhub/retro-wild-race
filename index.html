@@ -503,7 +503,7 @@ function useAbility(r){if(r.ab<1||r.stun>0||r.finished||r.respawn>0)return false
  else if(id==='raccoon'){const tp=(x,y)=>G.traps.push({x,y,w:48,h:22,vx:0,vy:0,spd:0,gr:false,coy:0,owner:r,arm:.8,dead:false,snap:0});const ah=racAhead(r);// v1.21: smart trap rain, behind if anyone is chasing, otherwise thrown in front of the runner ahead
   if(!ah||G.runners.some(o=>o!==r&&o.respawn<=0&&!o.finished&&o.x<r.x-30&&o.x>r.x-450)){for(const dx of[52,150,250])tp(r.x-dx,r.y+r.h-22)}else{for(const dx of[150,290]){tp(ah.x+ah.w+dx,ah.y+ah.h-60);G.traps[G.traps.length-1].safe=1}burst(ah.x+ah.w+200,ah.y-30,'#c58cff',10,'star')}
   r.boost=Math.max(r.boost,.6);G.stats.traps+=3;snd('trap',r)}
- else if(id==='falcon'){r.glide=3.5;if(r.gr)r.vy=-JV*.8;else if(r.vy>-150)r.vy=-150;r.gr=false;r.on=null;r.coy=0;snd('shield',r)}// v1.21: on the ground the umbrella now hops first, before it was cancelled by the landing at once
+ else if(id==='falcon'){r.glide=3;if(r.gr)r.vy=-JV*.8;else if(r.vy>-150)r.vy=-150;r.gr=false;r.on=null;r.coy=0;snd('shield',r)}// v1.21: on the ground the umbrella now hops first, before it was cancelled by the landing at once
  return true}
 function racAhead(r){let b=null;for(const o of G.runners)if(o!==r&&o.respawn<=0&&!o.finished&&o.x>r.x+40&&o.x<r.x+700&&(!b||o.x<b.x))b=o;return b}
 function aiAbility(r,dt){const a=r.ai;if(r.ab<1||r.stun>0||r.finished)return false;a.abT=(a.abT||0)+dt;if(a.abW===undefined)a.abW=a.atk!==undefined?2+a.R()*6:0;if(a.abT<a.abW)return false;

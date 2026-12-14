@@ -60,3 +60,9 @@ See ROADMAP.md for what to build next.
 ## v1.22 notes
 - `tips()` (called from the HUD draw, never in simulations) drives DOM bubbles #tj/#tp/#ta. `store 'tut'` counts tutorial races (first 3). Comments inside one-line code must use /* */, not //, or the rest of the line is lost.
 - `hit()`: inv = stun + 1.6s.
+
+## v1.25 notes
+- genLevel: SIG per map + EASY list; three parts (warm-up 20% / main / final 20%); FLK scales flat() widths.
+- Slipstream: r.dc counts time close behind a rival; r.draft=.35 gives tgt*1.1 in stepBody; speed lines at .55.
+- Camera: G.cam.ga = ground height ahead (p.x+320, solids h>=600, not pf), blended at .45 and clamped -120..140.
+- Falcon glide 3s. Research script: rwr-test/res.mjs (pacing per map).

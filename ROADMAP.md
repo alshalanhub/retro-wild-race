@@ -7,6 +7,15 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
+## v1.25 (waiting for owner approval) — Stages, speeds, cameras
+- Each map has its own signature pieces (city gaps/towers/routes, desert drops/stairs/bounce, snow conveyors/crumble/islands, jungle ferries/bounce/elevators, volcano crumble/elevators/spikes).
+- Every track has three parts: easy warm-up (first 20%), main (20–80%), dense final stretch (last 20%). Flat filler cut to 85% (80% in the final part).
+- Research (res.mjs, 4 seeds x 5 maps): time in quiet stretches over 3s 22.7% -> 15.1%, longest quiet 7.6s -> ~4.4s, rank changes up.
+- Slipstream: 0.5s close behind a rival (24–240px ahead, same height) gives +10% speed for 0.35s, with light speed lines.
+- Camera looks at the ground 320px ahead while running, so drops and climbs are seen earlier.
+- Balance: falcon umbrella 3.5s -> 3s (falcon win 33.5% -> 28.3%; all cats 22–28%).
+- Daily challenge tracks are generated differently now, so an old daily ghost may not match today's track.
+
 ## Done in v1.24 (owner approved, live 2026-12-14) — Shorter dizzy, smoother control
 - Dizzy after a hit is 30% shorter (same grace time after it). Time spent dizzy: 14.3% -> 10.5% of a race; race 36.7s -> 34.8s (20 sim races).
 - Balance retune: fox dash .8s -> .7s, squirrel rocket-jump boost 1.4s -> 1.7s. Win rate per cat 21-31% (960 sim races).
