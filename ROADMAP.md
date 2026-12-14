@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.23 (waiting for owner approval) — Faster, smoother, clearer race
+## Done in v1.23 (owner approved, live 2026-12-14) — Faster, smoother, clearer race
 Started from main v1.22 (22c9552). Preview: /preview-v123/ (baseline for comparison: /preview-v123/base.html; add ?perf=1&bot=1 to measure).
 - No slow motion during the race: hit freeze, near-miss slow and photo-finish slow removed (sound and flash stay). Finish celebration after you cross the line stays.
 - Pace +10% for everyone (G.fast=1.1); coyote time, jump buffer, spear target cycle and blade warning distance scaled so their real-time feel stays the same.
