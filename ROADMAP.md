@@ -7,7 +7,7 @@ Status legend: [ ] todo · [~] in progress · [x] done
 - [x] Double jump, wall cling/climb, shared power boxes, squash/stretch & flip animation
 - [x] PWA (icon, fullscreen, offline), GitHub Pages, GoatCounter, share links
 
-## v1.24 (waiting for owner approval) — Shorter dizzy, smoother control
+## Done in v1.24 (owner approved, live 2026-12-14) — Shorter dizzy, smoother control
 - Dizzy after a hit is 30% shorter (same grace time after it). Time spent dizzy: 14.3% -> 10.5% of a race; race 36.7s -> 34.8s (20 sim races).
 - Balance retune: fox dash .8s -> .7s, squirrel rocket-jump boost 1.4s -> 1.7s. Win rate per cat 21-31% (960 sim races).
 
