@@ -117,7 +117,7 @@ const act = {
   hotel: () => { if (at) measure(hotel); show(head('الفندق') + `<section class="c"><div class="head"><span class="tile">${icon('hotel')}</span><div><p class="nm">${esc(hotel.full)}</p><bdi lang="zh">${esc(hotel.z)}</bdi></div></div>${at ? `<div class="far"><span>${far(hotel)}</span></div>` : ''}<div class="do"><a class="key" data-go="hotel" href="${esc(route(hotel))}" target="_blank" rel="noopener">${icon('go')}ودّني</a><button class="alt" data-do="sign:hotel">${icon('car')}للسائق</button></div></section>`); },
   sign: id => { const o = byId(id); show(head('') + `<div class="zh" lang="zh"><p>${o.in_ && o.k !== 'm' ? '请问，这家店怎么走？' : o.about ? '请帮我找这个地方：' : '请送我到这里：'}</p><b>${esc(o.z || o.a || o.l)}</b>${o.a ? `<span>${esc(o.a)}</span>` : '<span>佛山市</span>'}${o.p ? `<span>电话 ${esc(o.p[0])}</span>` : ''}</div><p class="ar">${o.in_ && o.k !== 'm' ? 'اعرض الشاشة لأي موظف: تسأله وين هذا المحل.' : 'اعرض الشاشة للسائق.'}</p>`, 'sign'); },
   icon: () => { carry(true); show(head('ضعه على شاشة جوالك') + `<div class="pick">${icon('share')}<span><b>1. اضغط زر المشاركة</b><small>أسفل المتصفح أو أعلاه</small></span></div><div class="pick">${icon('plus')}<span><b>2. إضافة إلى الشاشة الرئيسية</b><small>ثم «إضافة»</small></span></div><p class="hint" style="padding:14px 4px">بعدها يفتح كتطبيق على مكانك مباشرة. لا ترسل الأيقونة أو رابطها لأحد.</p>`); },
-  maps: k => { const [app, id] = k.split('~'); setting('maps', app); close(); draw(); window.open(route(byId(id)), '_blank', 'noopener'); }, close, compass: () => compass(true), try: () => { main.innerHTML = '<section class="big wait"><span class="ring">' + icon('here') + '</span><h1>أحدد مكانك…</h1></section>'; act.again(); },
+  maps: k => { const [app, id] = k.split('~'); setting('maps', app); close(); draw(); window.open(route(byId(id)), '_blank', 'noopener'); }, close, compass: () => compass(true), try: () => { waiting(); act.again(); },
   inn: () => { if (!hotel) { at = { hotel: true }; return; } at = { x: hotel.X, y: hotel.Y, acc: 0, hotel: true }; status('off', 'المسافات من الفندق، وليست من مكانك'); draw(); }
 };
 document.addEventListener('click', e => {
@@ -150,7 +150,9 @@ function settle() {
   if (Math.hypot(x, y) > 9e4) status('off', 'أنت خارج فوشان الآن'); else if (fix.old) status('wait', min < 1 ? 'مكانك قبل لحظات، أحدّثه…' : `مكانك قبل ${min} د، أحدّثه…`); else if (fix.acc > 900) status('off', `موقعك تقريبي ± ${a}. شغّل «الموقع الدقيق» لـ Safari من الإعدادات.`); else status('ok', `مكانك محدد ± ${a}`);
   const moved = drawn && !drawn.hotel ? Math.hypot(x - drawn.x, y - drawn.y) : Infinity, busy = Date.now() - touched < 12000 && (open.size || scrollY > 120); if (moved > (busy ? 90 : Math.max(10, Math.min(35, fix.acc / 2)))) draw(); else numbers();
 }
+let no = null; const waiting = () => { main.innerHTML = `<section class="big wait"><span class="ring">${icon('here')}</span><h1>أحدد مكانك…</h1></section>`; };
 function lost(codeNo) {
+  no = codeNo;
   if (fix && !fix.old && codeNo !== 1) return status('off', 'الإشارة ضعيفة. هذا آخر مكان لك.'); if (codeNo !== 1 && at) return status('off', 'ما وصلت الإشارة. هذا آخر مكان لك.'); if (watch != null && codeNo === 1) { navigator.geolocation.clearWatch(watch); watch = null; }
   status('off', codeNo === 1 ? 'الموقع مقفل' : 'ما وصلت إشارة الموقع'); if (at && codeNo !== 1 || main.querySelector('.lock')) return; // the code box is never wiped
   main.innerHTML = `<section class="big"><span class="ring">${icon('here')}</span><h1>${codeNo === 1 ? 'افتح الموقع لهذه الصفحة' : 'ما قدرنا نحدد مكانك'}</h1><p>${codeNo === 1 ? 'الإعدادات، ثم الخصوصية والأمن، ثم خدمات الموقع، ثم مواقع Safari: «أثناء الاستخدام» مع «الموقع الدقيق». وبعدها ارجع واضغط الزر.' : 'قرّب من باب أو شباك واضغط الزر.'}</p><button class="key" data-do="try">${icon('here')}حدد مكاني</button><button class="wide" data-do="inn">${icon('hotel')}اعرض الأقرب للفندق</button></section>`;
@@ -163,8 +165,8 @@ if ('serviceWorker' in navigator && window.top === window) { navigator.serviceWo
 const old = read(KEEP, null); if (old && Date.now() - old.t < 30 * 6e4) fix = { ...old, old: true };
 const osm = fetch('places.json').then(r => r.json()); if (localStorage.getItem('fa516.key') || /^#k-/.test(location.hash)) start(); // the phone looks for him while the list opens
 const v = await unlock('near.bin', main, true), hide = new Set(v.hide); code = v.code; LEFT = v.left; if (watch == null) start();
-wx = v.wx; rest_ = v.rest; hotel = { ...place({ i: 'hotel', t: ['الفندق'], c: ['hotel'], ...v.hotel, k: 's' }, true), full: v.hotel.t }; L = v.list.map(p => place(p, true)).concat(mineNow()); if (at?.hotel) act.inn(); else settle();
-try { L = L.concat((await osm).list.filter(p => !hide.has(p.i)).map(p => place(p, false))); } catch { /* his own suppliers are enough to start */ } drawn = null; if (at) { if (at.hotel) act.inn(); else settle(); }
+wx = v.wx; rest_ = v.rest; hotel = { ...place({ i: 'hotel', t: ['الفندق'], c: ['hotel'], ...v.hotel, k: 's' }, true), full: v.hotel.t }; L = v.list.map(p => place(p, true)).concat(mineNow()); const place_ = () => { if (at?.hotel) act.inn(); else if (fix) settle(); else { if (main.querySelector('.lock')) waiting(); if (no != null) lost(no); } }; place_();
+try { L = L.concat((await osm).list.filter(p => !hide.has(p.i)).map(p => place(p, false))); } catch { /* his own suppliers are enough to start */ } drawn = null; if (at) place_();
 document.documentElement.dataset.ready = '1';
 if (window.top === window && !navigator.connection?.saveData) setTimeout(() => { if (!W) reader().postMessage({ keep: true }); }, 7000); // the sign reader comes down quietly, once
 $('#cam').addEventListener('click', () => reader().postMessage({})); // and wakes while he frames the sign
