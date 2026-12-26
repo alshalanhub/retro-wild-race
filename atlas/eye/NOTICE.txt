@@ -1,0 +1,8 @@
+Sign reader, third-party parts
+
+ort.js, engine.gz: onnxruntime-web 1.17.3, Copyright (c) Microsoft Corporation, MIT License. https://github.com/microsoft/onnxruntime
+find.gz, read.gz, chars.gz: PP-OCRv6 small detection and recognition models and their character list, Copyright (c) PaddlePaddle Authors (Baidu), Apache License 2.0. https://github.com/PaddlePaddle/PaddleOCR
+  Taken in ONNX form from RapidOCR 3.10.1 (Apache License 2.0, https://github.com/RapidAI/RapidOCR).
+  Changed here: weights stored as 8-bit integers with one scale per channel; the character list moved out of the model file; gzip.
+
+MIT License: https://opensource.org/license/mit    Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
