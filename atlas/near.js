@@ -62,10 +62,11 @@ function numbers() { L.forEach(measure); for (const e of main.querySelectorAll('
 
 // ---- maps and the driver
 const TAIL = '&src=FoshanAtlas516&callnative=1', gcj = (x, y) => { const w = unproject(x, y); return toGcj(w.lng, w.lat); };
-function route(o) {
-  const g = gcj(o.X, o.Y), walk = o.m < 1200, apple = setting('maps') === 'apple';
-  if (o.about) { const q = o.a || `佛山 ${o.z}`; return apple ? `https://maps.apple.com/?q=${enc(q)}` : `https://uri.amap.com/search?keyword=${enc(q)}&city=${enc('佛山')}&view=map${TAIL}`; }
-  return apple ? `https://maps.apple.com/?daddr=${g.lat.toFixed(6)},${g.lng.toFixed(6)}&dirflg=${walk ? 'w' : 'd'}` : `https://uri.amap.com/navigation?to=${g.lng.toFixed(6)},${g.lat.toFixed(6)},${enc(o.z || o.l)}&mode=${walk ? 'walk' : 'car'}&policy=1&coordinate=gaode${TAIL}`;
+function route(o) { // Apple finds a place by its Chinese name or address: which of China's two grids it reads a bare point in is not settled, so it is never given one. Amap takes the exact point
+  const g = gcj(o.X, o.Y), walk = o.m < 1200, words = o.a || (o.z && o.k !== 'z' ? `佛山市 ${o.z}` : ''), apple = setting('maps') === 'apple' && words;
+  if (apple) return o.about ? `https://maps.apple.com/?q=${enc(words)}` : `https://maps.apple.com/?daddr=${enc(words)}&dirflg=${walk ? 'w' : 'd'}`;
+  if (o.about) return `https://uri.amap.com/search?keyword=${enc(words || o.l)}&city=${enc('佛山')}&view=map${TAIL}`;
+  return `https://uri.amap.com/navigation?to=${g.lng.toFixed(6)},${g.lat.toFixed(6)},${enc(o.z || o.l)}&mode=${walk ? 'walk' : 'car'}&policy=1&coordinate=gaode${TAIL}`;
 }
 const around = kw => { const g = gcj(at.x, at.y); return `https://uri.amap.com/search?keyword=${enc(kw)}&center=${g.lng.toFixed(6)},${g.lat.toFixed(6)}&city=${enc('佛山')}&view=list&coordinate=gaode${TAIL}`; };
 const byId = id => id === 'hotel' ? hotel : L.find(o => o.id === id);
@@ -121,7 +122,7 @@ const act = {
 };
 document.addEventListener('click', e => {
   touched = Date.now(); if (read(LOOK, 0)) compass(); const g = e.target.closest('a[data-go]');
-  if (g) { const id = g.dataset.go; if (!setting('maps')) { e.preventDefault(); show(head('وين تفتح الطريق؟') + `<button class="pick" data-do="maps:apple~${esc(id)}">${icon('map')}<span><b>خرائط Apple</b><small>بلغة جوالك</small></span></button><button class="pick" data-do="maps:amap~${esc(id)}">${icon('car')}<span><b>Amap</b><small>خريطة الصين، بالصيني</small></span></button><p class="hint" style="padding:12px 4px">نسألك مرة واحدة.</p>`); } else g.href = route(byId(id)); return; }
+  if (g) { const id = g.dataset.go; if (!setting('maps')) { e.preventDefault(); show(head('وين تفتح الطريق؟') + `<button class="pick" data-do="maps:apple~${esc(id)}">${icon('map')}<span><b>خرائط Apple</b><small>بلغة جوالك، وتبحث بالاسم</small></span></button><button class="pick" data-do="maps:amap~${esc(id)}">${icon('car')}<span><b>Amap</b><small>بالصيني، والأدق داخل الصين</small></span></button><p class="hint" style="padding:12px 4px">نسألك مرة واحدة.</p>`); } else g.href = route(byId(id)); return; }
   const b = e.target.closest('[data-do]'); if (!b) return; const [k, ...v] = b.dataset.do.split(':'); act[k]?.(v.length ? v.join(':') : undefined);
 });
 addEventListener('scroll', () => { touched = Date.now(); }, { passive: true }); addEventListener('keydown', e => e.key === 'Escape' && close());
