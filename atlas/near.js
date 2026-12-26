@@ -118,7 +118,7 @@ const act = {
   sign: id => { const o = byId(id); show(head('') + `<div class="zh" lang="zh"><p>${o.in_ && o.k !== 'm' ? '请问，这家店怎么走？' : o.about ? '请帮我找这个地方：' : '请送我到这里：'}</p><b>${esc(o.z || o.a || o.l)}</b>${o.a ? `<span>${esc(o.a)}</span>` : '<span>佛山市</span>'}${o.p ? `<span>电话 ${esc(o.p[0])}</span>` : ''}</div><p class="ar">${o.in_ && o.k !== 'm' ? 'اعرض الشاشة لأي موظف: تسأله وين هذا المحل.' : 'اعرض الشاشة للسائق.'}</p>`, 'sign'); },
   icon: () => { carry(true); show(head('ضعه على شاشة جوالك') + `<div class="pick">${icon('share')}<span><b>1. اضغط زر المشاركة</b><small>أسفل المتصفح أو أعلاه</small></span></div><div class="pick">${icon('plus')}<span><b>2. إضافة إلى الشاشة الرئيسية</b><small>ثم «إضافة»</small></span></div><p class="hint" style="padding:14px 4px">بعدها يفتح كتطبيق على مكانك مباشرة. لا ترسل الأيقونة أو رابطها لأحد.</p>`); },
   maps: k => { const [app, id] = k.split('~'); setting('maps', app); close(); draw(); window.open(route(byId(id)), '_blank', 'noopener'); }, close, compass: () => compass(true), try: () => { main.innerHTML = '<section class="big wait"><span class="ring">' + icon('here') + '</span><h1>أحدد مكانك…</h1></section>'; act.again(); },
-  inn: () => { at = { x: hotel.X, y: hotel.Y, acc: 0, hotel: true }; status('off', 'المسافات من الفندق، وليست من مكانك'); draw(); }
+  inn: () => { if (!hotel) { at = { hotel: true }; return; } at = { x: hotel.X, y: hotel.Y, acc: 0, hotel: true }; status('off', 'المسافات من الفندق، وليست من مكانك'); draw(); }
 };
 document.addEventListener('click', e => {
   touched = Date.now(); if (read(LOOK, 0)) compass(); const g = e.target.closest('a[data-go]');
@@ -152,7 +152,7 @@ function settle() {
 }
 function lost(codeNo) {
   if (fix && !fix.old && codeNo !== 1) return status('off', 'الإشارة ضعيفة. هذا آخر مكان لك.'); if (codeNo !== 1 && at) return status('off', 'ما وصلت الإشارة. هذا آخر مكان لك.'); if (watch != null && codeNo === 1) { navigator.geolocation.clearWatch(watch); watch = null; }
-  status('off', codeNo === 1 ? 'الموقع مقفل' : 'ما وصلت إشارة الموقع'); if (at && codeNo !== 1) return;
+  status('off', codeNo === 1 ? 'الموقع مقفل' : 'ما وصلت إشارة الموقع'); if (at && codeNo !== 1 || main.querySelector('.lock')) return; // the code box is never wiped
   main.innerHTML = `<section class="big"><span class="ring">${icon('here')}</span><h1>${codeNo === 1 ? 'افتح الموقع لهذه الصفحة' : 'ما قدرنا نحدد مكانك'}</h1><p>${codeNo === 1 ? 'الإعدادات، ثم الخصوصية والأمن، ثم خدمات الموقع، ثم مواقع Safari: «أثناء الاستخدام» مع «الموقع الدقيق». وبعدها ارجع واضغط الزر.' : 'قرّب من باب أو شباك واضغط الزر.'}</p><button class="key" data-do="try">${icon('here')}حدد مكاني</button><button class="wide" data-do="inn">${icon('hotel')}اعرض الأقرب للفندق</button></section>`;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.length && watch != null && Date.now() - (fix?.t || 0) > 15000) start(); });
