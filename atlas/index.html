@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>أطلس فوشان 516 - النسخة 3</title>
+<title>الأقرب لي - فوشان</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1A1715">
 <meta name="robots" content="noindex,nofollow">
@@ -10,50 +10,53 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="أطلس فوشان">
-<link rel="vault" href="vault.bin">
+<meta name="apple-mobile-web-app-title" content="الأقرب لي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="app.css">
-<link rel="modulepreload" href="js/app.js">
-<link rel="modulepreload" href="js/core.js">
-<link rel="modulepreload" href="js/views.js">
+<link rel="modulepreload" href="near.js">
 <link rel="modulepreload" href="js/geo.js">
 <link rel="modulepreload" href="js/data.js">
-<link rel="modulepreload" href="js/plan.js">
-<link rel="modulepreload" href="js/map.js">
-<link rel="modulepreload" href="js/store.js">
-<link rel="modulepreload" href="js/theme.js">
 <link rel="modulepreload" href="js/icons.js">
-<link rel="modulepreload" href="js/talk.js">
-<link rel="modulepreload" href="js/scene.js">
-<link rel="preload" as="fetch" href="geo.json" crossorigin="anonymous">
+<link rel="modulepreload" href="js/lock.js">
+<link rel="preload" as="font" type="font/woff2" href="fonts/plex-ar-700.woff2" crossorigin>
+<style>@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-la-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+2212,U+2248}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-la-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+2212,U+2248}
+:root{color-scheme:dark;--bg:#1A1715;--up:#28231F;--line:#3A332D;--ink:#EDE2CC;--soft:#B9AC97;--key:#EDE2CC;--onkey:#1A1715;--ok:#93D0AE;--warn:#F2BC74;--card:#22405F;--oncard:#F2E7D2;--dim:rgba(0,0,0,.24);--sign:#174A86;--onsign:#F1E6D0;--me:#58A9FF;--star:#F2BC74;--bar:76px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root[data-look=day]{color-scheme:light;--bg:#D8CFC0;--up:#CABFAE;--line:#B3A794;--ink:#211C16;--soft:#4E4337;--key:#2A231C;--onkey:#EDE5D6;--ok:#0F4C32;--warn:#6E3600;--card:#8FB0D6;--oncard:#14202E;--dim:rgba(255,250,240,.36);--me:#0C5FC2;--star:#7A4200}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font:500 18px/1.4 Plex,-apple-system,"SF Arabic","Segoe UI","PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif;-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:none}
+button,input,textarea,a{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}a{text-decoration:none}h1,h2,p{margin:0}b{font-weight:700}[hidden]{display:none!important}
+bdi[lang]{font-family:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif}.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:12px}
+#top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;min-height:calc(52px + var(--st));padding:var(--st) 18px 0;background:var(--bg);color:var(--soft);font-size:16.500px}#top .d{flex:none;width:12px;height:12px;border-radius:6px;background:var(--me);box-shadow:0 0 0 0 var(--me)}#top[data-on=wait] .d{animation:p 1.2s infinite}#top[data-on=off] .d{background:var(--warn)}#top span{flex:1}#top button{min-width:48px;min-height:48px;display:grid;place-items:center;margin-inline-end:-12px}@keyframes p{50%{opacity:.25}}
+main{padding:0 14px calc(var(--bar) + var(--sb) + 28px);max-width:620px;margin:auto}
+.tile{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--dim)}.tile .i{width:31px;height:31px}
+.c{display:grid;gap:12px;padding:16px;border-radius:26px;background:var(--card);color:var(--oncard)}.c .over{font-size:17px;display:flex;justify-content:space-between;gap:8px}.c .head{display:flex;align-items:center;gap:13px}.c .head .tile{width:66px;height:66px;border-radius:19px}.c .head .tile .i{width:40px;height:40px}.c .spec{font-size:31px;font-weight:700;line-height:1.18;text-wrap:balance}
+.c .nm{font-size:20px;font-weight:700;line-height:1.35}.c .nm bdi[lang]{font-weight:500;margin-inline-start:8px}.c .nm small{display:block;font-size:17px;font-weight:500}.unit{display:flex;gap:9px;align-items:center;padding:9px 13px;border-radius:14px;background:var(--dim);font-size:18px;font-weight:700}.unit .i{width:22px;height:22px}.info{font-size:16.500px;line-height:1.4}
+.far{display:flex;align-items:center;gap:12px}.far b{font-size:34px;line-height:1.1}.far small{font-size:17px}.dial{flex:none;display:inline-grid;place-items:center;width:54px;height:54px;border-radius:27px;background:var(--dim)}.dial .i{width:32px;height:32px}.row .dial{width:34px;height:34px;background:none}.row .dial .i{width:24px;height:24px}.ask{margin-inline-start:auto;min-height:48px;padding:0 14px;border-radius:15px;background:var(--dim);font-size:16.500px;display:flex;align-items:center;gap:8px}
+.arrow{transform:rotate(calc((var(--b) - var(--h,0))*1deg))}main:not([data-compass]) .dial{display:none}main[data-compass] .ask{display:none}
+.do{display:flex;gap:8px}.key{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 14px;border-radius:19px;background:var(--key);color:var(--onkey);font-size:22px;font-weight:700}.c .key{background:var(--oncard);color:var(--card)}.alt{flex:none;min-width:78px;min-height:62px;padding:0 6px;border-radius:19px;background:var(--dim);display:grid;place-items:center;align-content:center;gap:1px;font-size:15.500px}
+h2{font-size:18px;font-weight:700;margin:22px 4px 2px}h2 small{font-weight:500;color:var(--soft);font-size:16px}
+.row{width:100%;display:flex;align-items:center;gap:13px;min-height:80px;padding:10px 2px}.row+.row{border-top:1px solid var(--line)}.row .tile{background:var(--up)}.row .who{flex:1;line-height:1.3}.row .who b{display:block;font-size:22px;line-height:1.25}.row .who small{display:block;color:var(--soft);font-size:16.500px;overflow-wrap:anywhere}.row .who .un{color:var(--ink)}.row .tm{flex:none;text-align:left;white-space:nowrap;line-height:1.2;display:grid;justify-items:end}.row .tm b{font-size:21px}.row .tm small{color:var(--soft);font-size:15px}.mine{color:var(--star);font-weight:700}.c .mine{color:inherit}.mine .i{width:16px;height:16px;vertical-align:-2px;margin-inline-end:4px}main .c+.c,.row+.c,.c+.row{margin-top:10px}.row+.c{border:0}
+.wide{width:100%;min-height:58px;border-radius:18px;background:var(--up);display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:700;margin-top:12px;padding:0 14px;text-align:center}.foot{margin-top:26px;display:grid;gap:2px;color:var(--soft);font-size:16px}.foot button,.foot a{min-height:50px;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:18px}.foot p{margin-top:8px;font-size:14.500px;line-height:1.5}
+.big{display:grid;justify-items:center;gap:16px;padding:9vh 8px 0;text-align:center}.big h1{font-size:29px;line-height:1.25}.big p{color:var(--soft);font-size:18px;max-width:330px}.big .key{width:100%;min-height:76px;font-size:25px;flex:none}.ring{width:112px;height:112px;border-radius:56px;display:grid;place-items:center;background:var(--up);color:var(--me)}.ring .i{width:58px;height:58px}.wait .ring{animation:p 1.4s infinite}
+#bar{position:fixed;inset-inline:0;bottom:0;z-index:5;display:flex;gap:8px;padding:8px 14px calc(8px + var(--sb));background:var(--bg);box-shadow:0 -1px 0 var(--line)}#bar button{flex:1;min-height:60px;border-radius:18px;background:var(--up);display:grid;place-items:center;align-content:center;gap:2px;font-size:16px;font-weight:700;text-align:center;line-height:1.2}#bar .main{flex:1.35;background:var(--key);color:var(--onkey);font-size:17px}#bar .i{width:27px;height:27px}
+#sheet{position:fixed;inset:0;z-index:9;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:calc(var(--st) + 8px) 16px calc(var(--sb) + 26px)}#sheet>div{max-width:620px;margin:auto}.sh{display:flex;align-items:center;gap:6px;min-height:60px}.sh h1{flex:1;font-size:27px}.sh button{width:52px;height:52px;display:grid;place-items:center;border-radius:26px;background:var(--up)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}.grid button{min-height:100px;padding:6px 4px;border-radius:20px;background:var(--up);display:grid;place-items:center;align-content:center;gap:7px;font-size:17px;font-weight:700;text-align:center;line-height:1.2}.grid .i{width:33px;height:33px}
+#sheet.sign{background:var(--sign);color:var(--onsign)}.sign .sh button{background:rgba(255,255,255,.14)}.sign .zh{direction:ltr;text-align:left;display:grid;gap:18px;padding-top:4vh}.sign .zh p{font-size:25px}.sign .zh b{font-size:44px;line-height:1.25;overflow-wrap:anywhere}.sign .zh span{font-size:27px;line-height:1.45}.sign .ar{opacity:.85;font-size:17px;margin-top:26px}
+.pick{width:100%;display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 16px;margin-top:10px;border-radius:20px;background:var(--up)}.pick .i{width:34px;height:34px}.pick b{display:block;font-size:21px}.pick small{color:var(--soft);font-size:16.500px}
+.lock{max-width:420px;margin:auto;padding:26px 0}.lock h1{font-size:28px}.lock input{width:100%;border:0;border-radius:18px;background:var(--up);font-size:21px;letter-spacing:.06em;text-align:center;min-height:60px;margin:14px 0}.lock .wide{background:var(--key);color:var(--onkey)}.hint{color:var(--soft);margin-top:4px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(var(--bar) + var(--sb) + 14px);z-index:10;padding:14px 16px;border-radius:16px;background:var(--key);color:var(--onkey);text-align:center;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:350px){.c .spec{font-size:27px}.row .who b{font-size:20px}.key{font-size:19px}.alt{min-width:66px}}</style>
 </head>
 <body>
-<script>
-// The sky over the hotel follows the hour in China, and the colours you chose come back before anything else has loaded
-try {
-  const h = (Date.now() / 36e5 + 8) % 24, r = document.documentElement, s = (JSON.parse(localStorage.getItem('fa516.v1') || '{}').set || {}).look, t = r.dataset.theme;
-  r.dataset.sky = h >= 5 && h < 7.5 ? 'dawn' : h >= 7.5 && h < 16.5 ? 'day' : h >= 16.5 && h < 18.3 ? 'dusk' : 'night';
-  r.dataset.look = s === 'day' || (!s || s === 'auto') && (t ? t === 'light' : matchMedia('(prefers-color-scheme:light)').matches) ? 'day' : 'night';
-} catch (e) { /* storage is blocked: the script sets both a moment later */ }
-</script>
-<div id="app">
-  <div id="map"><canvas tabindex="0" role="img" aria-label="خريطة فوشان: كل منطقة باسم ما يباع فيها، والفندق"></canvas>
-    <div id="tags"></div>
-    <div id="zoom"><button data-do="zoom:1" aria-label="تكبير"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-do="zoom:-1" aria-label="تصغير"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
-  </div>
-  <section id="tray" aria-label="بطاقات الخريطة"><button id="me" data-do="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM12 2v3M12 19v3M2 12h3M19 12h3M12 13.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z"/></svg><span>وين أنا؟</span></button><div id="cards"></div></section>
-  <main id="page"></main>
-  <nav id="tabs" aria-label="الأقسام"><!--tabs--><button data-do="tab:home" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500L12 4.500l8 7M6 10v9.500h12V10M10 19.500v-5h4v5"/></svg><span>الرئيسية</span></button><button data-do="tab:areas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg><span>المناطق</span></button><button data-do="tab:tour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2.300 2.300 0 1 0 0-4.600A2.300 2.300 0 0 0 6 20zM18 8.600A2.300 2.300 0 1 0 18 4a2.300 2.300 0 0 0 0 4.600zM8.300 17.700H15a3.200 3.200 0 0 0 0-6.400H9a3.200 3.200 0 0 1 0-6.400h6.700"/></svg><span>جولتي</span></button><button data-do="tab:eve"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500V5M9 5h6M9 17h6M12 17v4.500M12 5c-4 0-6.500 2.500-6.500 6s2.500 6 6.500 6 6.500-2.500 6.500-6-2.500-6-6.500-6zM12 5c-1.700 1.700-2.500 3.700-2.500 6s.8 4.300 2.500 6c1.700-1.700 2.500-3.700 2.500-6S13.700 6.700 12 5z"/></svg><span>المساء</span></button><button data-do="tab:talk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v12h-7L8.500 20v-3.500H4zM9 8.200h6v3.800H9zM12 6.300v8.200"/></svg><span>بالصيني</span></button><!--/tabs--></nav>
-</div>
-<div id="pop" hidden><div class="veil" data-do="unpop"></div><section class="sheet" role="dialog" aria-modal="true"></section></div>
-<div id="over" hidden></div>
-<div id="toast" role="status" aria-live="polite" hidden></div>
-<script>
-try { const f = JSON.parse(localStorage.getItem('fa516.v3.face')); if (f && f.d === new Date(Date.now() + 288e5).toISOString().slice(0, 10) && f.look === document.documentElement.dataset.look && (!location.hash || location.hash === '#home')) document.querySelector('#now').innerHTML = f.now; } catch (e) { /* first visit */ }
-</script>
-<script type="module" src="js/app.js"></script>
+<script>try { const r = document.documentElement, s = (JSON.parse(localStorage.getItem('fa516.v1') || '{}').set || {}).look; r.dataset.look = s === 'day' || (!s || s === 'auto') && matchMedia('(prefers-color-scheme:light)').matches ? 'day' : 'night'; } catch (e) { /* the default look */ }</script>
+<header id="top" data-on="wait"><i class="d"></i><span role="status">أحدد مكانك…</span><button data-do="again" aria-label="حدد مكاني من جديد"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM12 2v3M12 19v3M2 12h3M19 12h3M12 13.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z"/></svg></button></header>
+<main id="main"><section class="big wait"><span class="ring"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM12 2v3M12 19v3M2 12h3M19 12h3M12 13.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z"/></svg></span><h1>أحدد مكانك…</h1><p>إذا سألك الجوال عن الموقع، اختر «سماح».</p></section></main>
+<nav id="bar" aria-label="أدوات"><button data-do="want"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.500 20.500L16 16"/></svg><span>أبي شي معيّن</span></button><button data-do="hotel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-6.500h18V19M3 16h18M5 12.500V7a1.500 1.500 0 0 1 1.500-1.500h11A1.500 1.500 0 0 1 19 7v5.500M8 12.500V10h3v2.500M13 12.500V10h3v2.500"/></svg><span>الفندق</span></button></nav>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="near.js"></script>
 </body>
 </html>

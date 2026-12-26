@@ -1,0 +1,131 @@
+// Opens on his place: what is nearest, what it sells, how far and which way. No area names, no menus.
+// His own suppliers come from the locked file; every other market, factory and shop comes from OpenStreetMap, its trade read from its Chinese name.
+import { project, unproject, toGcj, inside } from './js/geo.js';
+import { openState } from './js/data.js';
+import { ICON } from './js/icons.js';
+import { unlock } from './js/lock.js';
+
+const $ = s => document.querySelector(s), main = $('#main'), sheet = $('#sheet'), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), enc = encodeURIComponent;
+const MORE = { wood: 'M4 5.500h16v4.300H4zM4 9.800h16v4.400H4zM4 14.200h16v4.300H4zM9 5.500v4.300M15 9.800v4.400M8 14.200v4.300', metal: 'M5 4h14v3.300h-5v9.400h5V20H5v-3.300h5V7.300H5z', tool: 'M13 4l6.500 6.500-3 3L10 7zM11 9L4.300 15.700a1.900 1.900 0 0 0 0 2.700l1.300 1.300a1.900 1.900 0 0 0 2.700 0L15 13', build: 'M3.500 5h17v14h-17zM3.500 9.700h17M3.500 14.300h17M9 5v4.700M15 5v4.700M12 9.700v4.600M6.500 9.700v4.600M17.500 9.700v4.600M9 14.300V19M15 14.300V19',
+  gem: 'M7 4.500h10l4 5.200-9 10.800L3 9.700zM3 9.700h18M9 9.700l3 10.500 3-10.500M9 9.700l1.500-5M15 9.700l-1.500-5', cloth: 'M8.500 4L3.500 7l2 4 2-1v10h9V10l2 1 2-4-5-3a3.500 3.500 0 0 1-7 0z', leaf: 'M5 19C5 10 10 5 20 5c0 10-5 15-14 14M5 19l8-8', cart: 'M3 5h2.500l2.200 10h10l2.300-7.500H6.300M9 19.500h.01M16.500 19.500h.01' };
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${MORE[n] || ICON[n] || ICON.shop}"/></svg>`;
+// What he can ask for, and the word that finds more of it on the Chinese map
+const WANT = { door: ['أبواب', '门窗'], cabinet: ['خزائن', '衣柜'], kitchen: ['مطابخ', '橱柜'], basin: ['حمامات ومغاسل', '卫浴'], tile: ['سيراميك', '瓷砖'], stone: ['رخام', '石材'], sofa: ['أثاث', '家具'], light: ['إنارة', '灯饰'], fabric: ['ستائر وأقمشة', '窗帘布艺'], machine: ['أجهزة', '家电'], build: ['مواد بناء', '建材'], wood: ['أخشاب', '木业'], metal: ['ستانلس وحديد', '不锈钢'], tool: ['عدد ومعدات', '五金'], outdoor: ['أثاث خارجي', '户外家具'], food: ['أكل حلال', '清真'], shop: ['مولات', '购物中心'], cart: ['خضار وبقالة', '超市'], cloth: ['ملابس وأحذية', '服装'], gem: ['مجوهرات وجلود', '珠宝'], leaf: ['زهور', '花卉'], car: ['قطع سيارات', '汽配'] };
+const DAILY = /^(سوق عام|خضار|أسماك|مواد غذائية|فواكه)/; // a vegetable market is never "the nearest" unless he stands at its door
+
+let L = [], hotel = null, code = '', fix = null, watch = null, at = null, want = '', shown = 14, open = new Set(), touched = 0, order = [];
+const KEEP = 'fa516.at', LOOK = 'fa516.compass', read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is blocked */ } };
+const setting = (k, v) => { const s = read('fa516.v1', {}); if (v === undefined) return s.set?.[k]; s.set = { ...s.set, [k]: v }; save('fa516.v1', s); };
+const toast = t => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 3500); };
+const status = (on, t) => { const e = $('#top'); e.dataset.on = on; const s = e.querySelector('span'); if (s.textContent !== t) s.textContent = t; };
+
+// ---- places
+function place(p, own) { const [x, y] = project(p.x, p.y), o = { ...p, id: p.i, X: x, Y: y, own }; o.B = (p.b || []).map(r => { const q = []; for (let i = 0; i < r.length; i += 2) q.push(...project(p.x + r[i] / 1e5, p.y + r[i + 1] / 1e5)); return q; }); o.about = !o.B.length && (p.r || 0) > 400; return o; }
+const edge = (r, x, y) => { let d = Infinity; for (let i = 0; i < r.length - 2; i += 2) { const ax = r[i], ay = r[i + 1], vx = r[i + 2] - ax, vy = r[i + 3] - ay, n = vx * vx + vy * vy, u = n ? Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / n)) : 0; d = Math.min(d, Math.hypot(x - ax - u * vx, y - ay - u * vy)); } return d; };
+function measure(o) { // to the edge of a market, not to its middle
+  const d = Math.hypot(o.X - at.x, o.Y - at.y); o.in_ = false; if (o.B.length && d < 4000) { o.in_ = o.B.some(r => inside(r, at.x, at.y)); o.m = o.in_ ? 0 : Math.min(...o.B.map(r => edge(r, at.x, at.y))); } else o.m = o.about ? Math.max(d, o.r) : d;
+  o.to = (Math.atan2(o.X - at.x, at.y - o.Y) * 180 / Math.PI + 360) % 360;
+}
+const say = m => m < 25 ? ['', 'جنبك'] : m < 995 ? [String(Math.max(10, Math.round(m / 10) * 10)), 'م'] : [(m / 1000).toFixed(m < 9950 ? 1 : 0), 'كم'];
+const far = o => { if (o.in_) return o.k === 'm' ? '<b>أنت فيه</b>' : '<b>هنا</b>'; const [n, u] = say(o.m); return n ? `<b>${o.about ? '≈ ' : ''}${n}</b> ${u}` : `<b>${u}</b>`; }, foot = o => o.in_ || o.about || o.m < 60 || o.m > 1500 ? '' : `مشي ${Math.max(1, Math.round(o.m * 1.3 / 75))} د`;
+const spec = o => o.t.length < 2 ? o.t[0] : o.t.slice(0, -1).join('، ') + ' و' + o.t.at(-1);
+const kind = o => o.own && o.k !== 'h' ? `<span class="mine">${icon('star')}${o.k === 'm' ? 'سوق' : o.k === 'f' ? 'مصنع موردك' : 'موردك'}</span>` : o.k === 'm' ? (o.c[0] === 'shop' ? 'مول' : 'سوق') : o.k === 'f' ? 'مصنع' : o.k === 'h' ? 'مطعم' : /大厦|大楼|集团|总部/.test(o.z) ? 'شركة' : 'محل';
+
+// ---- drawing
+const dial = o => o.in_ || o.about || o.m < 15 ? '' : `<span class="dial"><span class="arrow" style="--b:${Math.round(o.to)}">${icon('go')}</span></span>`;
+function card(o, over) {
+  const s = o.h && openState({ hours: o.h }, new Date()), z = o.z, lines = [];
+  if (s?.text) lines.push(s.text); if (o.ht) lines.push(`الدوام ${o.ht}`); if (o.d) lines.push(o.d); if (o.about) lines.push('مكانه تقريبي.' + (o.p ? ' اتصل قبل ما تروح.' : '')); else if (o.q && o.own && o.k === 's') lines.push('العنوان ينتظر تأكيد المورد.' + (o.p ? ' اتصل قبل ما تروح.' : '')); if (o.in_ && o.k !== 'm') lines.push('في نفس السوق اللي أنت فيه.');
+  return `<section class="c" data-id="${esc(o.id)}">${over ? `<p class="over">${over}</p>` : ''}<div class="head"><span class="tile">${icon(o.c[0])}</span><h1 class="spec">${spec(o)}</h1></div>
+<p class="nm">${esc(o.l)}${z ? ` <bdi lang="zh">${esc(z)}</bdi>` : ''}<small>${kind(o)}</small></p>${o.n || o.at ? `<p class="unit">${icon('pin')}<span>${esc([o.n, o.at && `داخل ${o.at}`].filter(Boolean).join('، '))}</span></p>` : ''}
+<div class="far">${dial(o)}<span><span data-far>${far(o)}</span><br><small data-foot>${foot(o)}</small></span>${o.in_ || o.about || !COMPASS ? '' : `<button class="ask" data-do="compass">${icon('near')}وين اتجاهه؟</button>`}</div>
+${lines.map(t => `<p class="info">${esc(t)}</p>`).join('')}
+<div class="do">${o.in_ && o.k !== 'm' ? `<button class="key" data-do="sign:${esc(o.id)}">${icon('chat')}اسأل عن مكانه</button>` : o.in_ ? `<a class="key" target="_blank" rel="noopener" href="${esc(around(WANT[o.c[0]]?.[1] || '建材'))}">${icon('map')}محلات السوق</a>` : `<a class="key" data-go="${esc(o.id)}" href="${esc(route(o))}" target="_blank" rel="noopener">${icon('go')}ودّني</a>`}${o.in_ && o.k !== 'm' ? '' : `<button class="alt" data-do="sign:${esc(o.id)}">${icon('car')}للسائق</button>`}${o.p ? `<a class="alt" href="tel:${esc(o.p[0].replace(/[^+\d]/g, ''))}">${icon('phone')}اتصل</a>` : ''}</div></section>`;
+}
+const row = o => open.has(o.id) ? card(o) : `<button class="row" data-do="open:${esc(o.id)}" data-id="${esc(o.id)}"><span class="tile">${icon(o.c[0])}</span><span class="who"><b>${spec(o)}</b>${o.n ? `<small class="un">${esc(o.n)}</small>` : ''}<small>${esc(o.l)} · ${kind(o)}</small></span>${dial(o)}<span class="tm"><span data-far>${far(o)}</span><small data-foot>${foot(o)}</small></span></button>`;
+function draw() {
+  if (!at) return; L.forEach(measure); const fits = o => !want || (want === 'mine' ? o.own && o.k !== 'h' : o.c.includes(want)), all = L.filter(fits).sort((a, b) => a.m - b.m || (b.k === 'm') - (a.k === 'm') || (b.own ? 1 : 0) - (a.own ? 1 : 0));
+  const main_ = all.filter(o => want || !DAILY.test(o.t[0]) || o.m < 60), here = main_.filter(o => o.in_).sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0) || size(a) - size(b))[0], top = here && here.k === 'm' ? here : main_.find(o => !o.about) || main_[0];
+  if (!top) { main.innerHTML = '<p class="hint">ما عندنا مكان دقيق من هذا النوع.</p>' + foots(); return; }
+  const mates = here ? main_.filter(o => o !== top && o.in_ && (o.own || o.k !== 'm')) : [], rest = main_.filter(o => o !== top && !mates.includes(o)); order = [top, ...mates, ...rest];
+  const word = want === 'mine' ? 'من موردينك' : want ? WANT[want][0] : '';
+  main.innerHTML = (want ? `<button class="wide" data-do="want:">${icon('close')}<span>${word}. ارجع لكل شي حولي</span></button><br>` : '') + card(top, top.in_ ? 'أنت داخل' : want ? 'الأقرب لك' : 'الأقرب لك')
+    + (mates.length ? `<h2>من موردينك هنا</h2>${mates.map(row).join('')}` : '') + `<h2>${mates.length || top.in_ ? 'حولك' : 'وبعده'}</h2>${rest.slice(0, shown).map(row).join('')}`
+    + (rest.length > shown ? `<button class="wide" data-do="more">${icon('down')}أبعد من كذا</button>` : '') + (want && WANT[want] ? `<a class="wide" target="_blank" rel="noopener" href="${esc(around(WANT[want][1]))}">${icon('map')}محلات أكثر على خريطة الصين</a>` : '') + foots();
+  drawn = { ...at };
+}
+const size = o => { let a = 0; for (const r of o.B) for (let i = 0; i < r.length - 2; i += 2) a += r[i] * r[i + 3] - r[i + 2] * r[i + 1]; return Math.abs(a); };
+const foots = () => `<div class="foot"><button data-do="icon">${icon('plus')}ضعه على شاشة جوالك</button><a href="full.html">${icon('map')}كل الأطلس</a><p>مكانك يبقى في جوالك ولا يُرسل لأحد. ${LEFT} من موردينك بلا مكان دقيق، تلقاهم في كل الأطلس. الأسواق والمصانع الأخرى من الخريطة المفتوحة <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="display:inline;font-size:inherit;text-decoration:underline">© OpenStreetMap</a>، وتخصصها من اسمها الصيني، وليست كل المحلات مسجلة فيها.</p></div>`;
+let drawn = null, LEFT = 0;
+function numbers() { L.forEach(measure); for (const e of main.querySelectorAll('[data-id]')) { const o = L.find(p => p.id === e.dataset.id); if (!o) continue; const f = e.querySelector('[data-far]'), g = e.querySelector('[data-foot]'), a = e.querySelector('.arrow'); if (f) f.innerHTML = far(o); if (g) g.textContent = foot(o); if (a) a.style.setProperty('--b', Math.round(o.to)); } }
+
+// ---- maps and the driver
+const TAIL = '&src=FoshanAtlas516&callnative=1', gcj = (x, y) => { const w = unproject(x, y); return toGcj(w.lng, w.lat); };
+function route(o) {
+  const g = gcj(o.X, o.Y), walk = o.m < 1200, apple = setting('maps') === 'apple';
+  if (o.about) { const q = o.a || `佛山 ${o.z}`; return apple ? `https://maps.apple.com/?q=${enc(q)}` : `https://uri.amap.com/search?keyword=${enc(q)}&city=${enc('佛山')}&view=map${TAIL}`; }
+  return apple ? `https://maps.apple.com/?daddr=${g.lat.toFixed(6)},${g.lng.toFixed(6)}&dirflg=${walk ? 'w' : 'd'}` : `https://uri.amap.com/navigation?to=${g.lng.toFixed(6)},${g.lat.toFixed(6)},${enc(o.z || o.l)}&mode=${walk ? 'walk' : 'car'}&policy=1&coordinate=gaode${TAIL}`;
+}
+const around = kw => { const g = gcj(at.x, at.y); return `https://uri.amap.com/search?keyword=${enc(kw)}&center=${g.lng.toFixed(6)},${g.lat.toFixed(6)}&city=${enc('佛山')}&view=list&coordinate=gaode${TAIL}`; };
+const byId = id => id === 'hotel' ? hotel : L.find(o => o.id === id);
+
+// ---- sheets
+let back = null; const show = (html, cls = '') => { sheet.className = cls; sheet.innerHTML = `<div>${html}</div>`; if (sheet.hidden) { sheet.hidden = false; back = document.activeElement; history.pushState({ s: 1 }, ''); } sheet.scrollTop = 0; sheet.querySelector('button')?.focus({ preventScroll: true }); document.body.style.overflow = 'hidden'; };
+const shut = () => { if (sheet.hidden) return; sheet.hidden = true; document.body.style.overflow = ''; carry(false); back?.focus?.({ preventScroll: true }); }, close = () => { if (!sheet.hidden) history.back(); };
+addEventListener('popstate', shut);
+const head = t => `<div class="sh"><h1>${t}</h1><button data-do="close" aria-label="إغلاق">${icon('close')}</button></div>`;
+const manifest = $('link[rel=manifest]'), carry = on => { if (!code) return; if (on) { manifest.remove(); history.replaceState(history.state, '', '#k-' + code); } else if (!manifest.isConnected) { document.head.append(manifest); history.replaceState(history.state, '', location.pathname); } }; // the icon has a store of its own: the link it keeps opens it
+const act = {
+  again: () => { fix = null; status('wait', 'أحدد مكانك…'); start(); }, open: id => { open.add(id); const y = main.querySelector(`[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect().top; draw(); const e = main.querySelector(`[data-id="${CSS.escape(id)}"]`); if (e && y != null) scrollBy(0, e.getBoundingClientRect().top - y); }, more: () => { shown += 25; draw(); },
+  want: k => { if (k === undefined) return show(head('وش تبي؟') + `<div class="grid"><button data-do="want:mine">${icon('star')}موردينك</button>${Object.entries(WANT).map(([c, [t]]) => `<button data-do="want:${c}">${icon(c)}${t}</button>`).join('')}</div>`); want = k; shown = 14; open.clear(); if (!sheet.hidden) close(); draw(); scrollTo(0, 0); },
+  hotel: () => { if (at) measure(hotel); show(head('الفندق') + `<section class="c"><div class="head"><span class="tile">${icon('hotel')}</span><div><p class="nm">${esc(hotel.full)}</p><bdi lang="zh">${esc(hotel.z)}</bdi></div></div>${at ? `<div class="far"><span>${far(hotel)}</span></div>` : ''}<div class="do"><a class="key" data-go="hotel" href="${esc(route(hotel))}" target="_blank" rel="noopener">${icon('go')}ودّني</a><button class="alt" data-do="sign:hotel">${icon('car')}للسائق</button></div></section>`); },
+  sign: id => { const o = byId(id); show(head('') + `<div class="zh" lang="zh"><p>${o.in_ && o.k !== 'm' ? '请问，这家店怎么走？' : o.about ? '请帮我找这个地方：' : '请送我到这里：'}</p><b>${esc(o.z || o.a || o.l)}</b>${o.a ? `<span>${esc(o.a)}</span>` : '<span>佛山市</span>'}${o.p ? `<span>电话 ${esc(o.p[0])}</span>` : ''}</div><p class="ar">${o.in_ && o.k !== 'm' ? 'اعرض الشاشة لأي موظف: تسأله وين هذا المحل.' : 'اعرض الشاشة للسائق.'}</p>`, 'sign'); },
+  icon: () => { carry(true); show(head('ضعه على شاشة جوالك') + `<div class="pick">${icon('share')}<span><b>1. اضغط زر المشاركة</b><small>أسفل المتصفح أو أعلاه</small></span></div><div class="pick">${icon('plus')}<span><b>2. إضافة إلى الشاشة الرئيسية</b><small>ثم «إضافة»</small></span></div><p class="hint" style="padding:14px 4px">بعدها يفتح كتطبيق على مكانك مباشرة. لا ترسل الأيقونة أو رابطها لأحد.</p>`); },
+  maps: k => { const [app, id] = k.split('~'); setting('maps', app); close(); draw(); window.open(route(byId(id)), '_blank', 'noopener'); }, close, compass: () => compass(true), try: () => { main.innerHTML = '<section class="big wait"><span class="ring">' + icon('here') + '</span><h1>أحدد مكانك…</h1></section>'; act.again(); },
+  inn: () => { at = { x: hotel.X, y: hotel.Y, acc: 0, hotel: true }; status('off', 'المسافات من الفندق، وليست من مكانك'); draw(); }
+};
+document.addEventListener('click', e => {
+  touched = Date.now(); if (read(LOOK, 0)) compass(); const g = e.target.closest('a[data-go]');
+  if (g) { const id = g.dataset.go; if (!setting('maps')) { e.preventDefault(); show(head('وين تفتح الطريق؟') + `<button class="pick" data-do="maps:apple~${esc(id)}">${icon('map')}<span><b>خرائط Apple</b><small>بلغة جوالك</small></span></button><button class="pick" data-do="maps:amap~${esc(id)}">${icon('car')}<span><b>Amap</b><small>خريطة الصين، بالصيني</small></span></button><p class="hint" style="padding:12px 4px">نسألك مرة واحدة.</p>`); } else g.href = route(byId(id)); return; }
+  const b = e.target.closest('[data-do]'); if (!b) return; const [k, ...v] = b.dataset.do.split(':'); act[k]?.(v.length ? v.join(':') : undefined);
+});
+addEventListener('scroll', () => { touched = Date.now(); }, { passive: true }); addEventListener('keydown', e => e.key === 'Escape' && close());
+
+// ---- which way: the phone's compass, asked for once
+const COMPASS = 'DeviceOrientationEvent' in window && matchMedia('(pointer:coarse)').matches; let turning = 0, listening = false;
+async function compass(asked) {
+  if (listening || !COMPASS) return; const P = DeviceOrientationEvent.requestPermission; listening = true;
+  try { if (P && await P.call(DeviceOrientationEvent) !== 'granted') { listening = false; if (asked) toast('اسمح بالحركة والاتجاه ليظهر السهم.'); save(LOOK, 0); return; } } catch { listening = false; return; }
+  save(LOOK, 1); const turn = e => { const h = e.webkitCompassHeading ?? (e.absolute && e.alpha != null ? 360 - e.alpha : null); if (h == null || turning) return; turning = requestAnimationFrame(() => { turning = 0; main.dataset.compass = '1'; main.style.setProperty('--h', Math.round(h + (screen.orientation?.angle || 0))); }); };
+  addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', turn); if (asked) setTimeout(() => main.dataset.compass || toast('البوصلة لا تعمل على هذا الجهاز.'), 1500);
+}
+
+// ---- where he is
+function start() {
+  const g = navigator.geolocation; if (!g) return lost(0); if (watch != null) g.clearWatch(watch);
+  g.getCurrentPosition(took, () => { }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 6000 }); watch = g.watchPosition(took, e => lost(e.code), { enableHighAccuracy: true, maximumAge: 1000, timeout: 27000 });
+}
+function took(p) {
+  const c = p.coords, f = { lng: c.longitude, lat: c.latitude, acc: Math.round(c.accuracy), t: Date.now() }; if (fix && !fix.old && f.acc > 2.5 * fix.acc && f.t - fix.t < 20000) return; // a rough reading never replaces a fresh sharp one
+  fix = f; save(KEEP, f); settle();
+}
+function settle() {
+  if (!fix || !L.length) return; const [x, y] = project(fix.lng, fix.lat); at = { x, y, acc: fix.acc }; const min = Math.round((Date.now() - fix.t) / 6e4), a = fix.acc < 995 ? `${fix.acc} م` : `${(fix.acc / 1000).toFixed(1)} كم`;
+  if (Math.hypot(x, y) > 9e4) status('off', 'أنت خارج فوشان الآن'); else if (fix.old) status('wait', min < 1 ? 'مكانك قبل لحظات، أحدّثه…' : `مكانك قبل ${min} د، أحدّثه…`); else if (fix.acc > 900) status('off', `موقعك تقريبي ± ${a}. شغّل «الموقع الدقيق» لـ Safari من الإعدادات.`); else status('ok', `مكانك محدد ± ${a}`);
+  const moved = drawn && !drawn.hotel ? Math.hypot(x - drawn.x, y - drawn.y) : Infinity, busy = Date.now() - touched < 12000 && (open.size || scrollY > 120); if (moved > (busy ? 90 : Math.max(10, Math.min(35, fix.acc / 2)))) draw(); else numbers();
+}
+function lost(codeNo) {
+  if (fix && !fix.old && codeNo !== 1) return status('off', 'الإشارة ضعيفة. هذا آخر مكان لك.'); if (codeNo !== 1 && at) return status('off', 'ما وصلت الإشارة. هذا آخر مكان لك.'); if (watch != null && codeNo === 1) { navigator.geolocation.clearWatch(watch); watch = null; }
+  status('off', codeNo === 1 ? 'الموقع مقفل' : 'ما وصلت إشارة الموقع'); if (at && codeNo !== 1) return;
+  main.innerHTML = `<section class="big"><span class="ring">${icon('here')}</span><h1>${codeNo === 1 ? 'افتح الموقع لهذه الصفحة' : 'ما قدرنا نحدد مكانك'}</h1><p>${codeNo === 1 ? 'الإعدادات، ثم الخصوصية والأمن، ثم خدمات الموقع، ثم مواقع Safari: «أثناء الاستخدام» مع «الموقع الدقيق». وبعدها ارجع واضغط الزر.' : 'قرّب من باب أو شباك واضغط الزر.'}</p><button class="key" data-do="try">${icon('here')}حدد مكاني</button><button class="wide" data-do="inn">${icon('hotel')}اعرض الأقرب للفندق</button></section>`;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.length && watch != null && Date.now() - (fix?.t || 0) > 15000) start(); });
+
+// ---- opening
+if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+if ('serviceWorker' in navigator && window.top === window) { navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => { }); navigator.serviceWorker.ready.then(r => setTimeout(() => r.active.postMessage('fill'), 4000)); navigator.storage?.persist?.().catch(() => { }); }
+const old = read(KEEP, null); if (old && Date.now() - old.t < 30 * 6e4) fix = { ...old, old: true };
+const osm = fetch('places.json').then(r => r.json()); if (localStorage.getItem('fa516.key') || /^#k-/.test(location.hash)) start(); // the phone looks for him while the list opens
+const v = await unlock('near.bin', main, true), hide = new Set(v.hide); code = v.code; LEFT = v.left; if (watch == null) start();
+hotel = { ...place({ i: 'hotel', t: ['الفندق'], c: ['hotel'], ...v.hotel, k: 's' }, true), full: v.hotel.t }; L = v.list.map(p => place(p, true)); if (at?.hotel) act.inn(); else settle();
+try { L = L.concat((await osm).list.filter(p => !hide.has(p.i)).map(p => place(p, false))); } catch { /* his own suppliers are enough to start */ } drawn = null; if (at) { if (at.hotel) act.inn(); else settle(); }

@@ -7,8 +7,8 @@ const read = async (box, k) => JSON.parse(new TextDecoder().decode(await crypto.
 export const tidy = s => s.toUpperCase().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
 
 const link = () => /^#k-([0-9a-z-]{16,30}?)(-me)?$/i.exec(location.hash);
-export async function unlock(url, el) {
-  const l = link(); try { return await open(url, el, l?.[1]); } finally { if (l) history.replaceState(null, '', l[2] ? '#m-me' : '#home'); } // the code does not stay in the address
+export async function unlock(url, el, plain) { // plain: the page that opens on his place has no inner addresses
+  const l = link(); try { return await open(url, el, l?.[1]); } finally { if (l) history.replaceState(null, '', plain ? location.pathname : l[2] ? '#m-me' : '#home'); } // the code does not stay in the address
 }
 async function open(url, el, given) {
   const r = await fetch(url); if (!r.ok) throw Error('vault'); const box = new Uint8Array(await r.arrayBuffer());
