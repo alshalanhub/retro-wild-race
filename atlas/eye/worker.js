@@ -57,7 +57,7 @@ async function sign(I) {
   const t0 = performance.now(), B = (await boxes(I, 960)).filter(b => Math.min(b.w, b.h) > 9).sort((a, b) => Math.min(b.w, b.h) * Math.sqrt(b.w * b.h) - Math.min(a.w, a.h) * Math.sqrt(a.w * a.h)).slice(0, 14), t1 = performance.now(), out = [];
   for (const b of B) {
     let r; if (b.h > 1.5 * b.w) { const a = await line(I, b, true), z = await line(I, { ...b, w: b.h, h: b.w, a: b.a + Math.PI / 2 }); r = a.p * Math.min(a.t.length, 6) >= z.p * Math.min(z.t.length, 6) ? a : z; } else r = await line(I, b);
-    if (r.t && r.p > .5) { out.push({ ...r, x: b.cx / I.w, y: b.cy / I.h, s: Math.min(b.w, b.h) / I.h }); postMessage({ line: out.at(-1) }); }
+    if (r.t && r.p > .5) { out.push({ ...r, x: b.cx / I.w, y: b.cy / I.h, s: Math.min(b.w, b.h) / I.h, w: b.w / I.w, h: b.h / I.h }); postMessage({ line: out.at(-1) }); }
   } return { lines: out, ms: [Math.round(t1 - t0), Math.round(performance.now() - t1)], boxes: B.length };
 }
 const keep = async () => { const c = await caches.open(STORE); for (const f of Object.keys(FILES)) if (!await c.match(here(f))) { const r = await fetch(here(f)); if (r.ok) await c.put(here(f), r); } }; // brings the files to the phone without waking the engine
