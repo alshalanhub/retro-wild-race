@@ -40,7 +40,8 @@ try {
   r.dataset.look = s === 'day' || (!s || s === 'auto') && (t ? t === 'light' : matchMedia('(prefers-color-scheme:light)').matches) ? 'day' : 'night';
 } catch (e) { /* storage is blocked: the script sets both a moment later */ }
 </script>
-<a id="near" href="./"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>ارجع: الأقرب لي</a>
+<a id="near" href="./"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>ارجع: موردينك</a>
+<script>addEventListener("pageshow",e=>{if(e.persisted)location.reload()})</script>
 <div id="app">
   <div id="map"><canvas tabindex="0" role="img" aria-label="خريطة فوشان: كل منطقة باسم ما يباع فيها، والفندق"></canvas>
     <div id="tags"></div>
